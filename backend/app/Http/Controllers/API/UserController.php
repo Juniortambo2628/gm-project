@@ -103,7 +103,7 @@ class UserController extends BaseCrudController
 
         return response()->json([
             'status' => 'success',
-            'message' => 'User account deactivated. Linked business history remains available.',
+            'message' => 'Account deactivated. Their bookings and payment history are kept.',
         ]);
     }
 }

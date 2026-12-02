@@ -15,7 +15,7 @@ export function ApiStatusBanner() {
         <div className="flex items-center gap-3 text-center sm:text-left">
           <AlertTriangle size={18} className="shrink-0" />
           <p className="text-sm font-medium">
-            Unable to load site data: {error}
+            Some content couldn&apos;t load. Please check your connection. ({error})
             {retryCount > 0 && (
               <span className="ml-2 opacity-90">(retrying {retryCount}/{3})</span>
             )}

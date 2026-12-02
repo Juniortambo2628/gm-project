@@ -51,12 +51,12 @@ function LoginPageContent() {
       const data = await forgotPasswordApi(forgotEmail);
       setResetTempToken(data.temp_token);
       setDebugResetCode(data.debug_code || "");
-      toast.success("Security code generated", {
-        description: `A dynamic verification code has been dispatched to ${forgotEmail}.`
+      toast.success("Check your email", {
+        description: `We've sent a reset code to ${forgotEmail}.`
       });
       setFlow('reset-code');
     } catch (err: unknown) {
-      toast.error("Request Failed", { description: getApiErrorMessage(err, "Failed to request password reset code.") });
+      toast.error("Couldn't send the code", { description: getApiErrorMessage(err, "Please check the email address and try again.") });
     } finally {
       setLoading(false);
     }
@@ -68,8 +68,8 @@ function LoginPageContent() {
     try {
       const data = await verifyResetCodeApi(resetTempToken, resetCode);
       setResetToken(data.reset_token);
-      toast.success("Code verified successfully!", {
-        description: "Please configure your new security credentials."
+      toast.success("Code accepted", {
+        description: "Now choose a new password."
       });
       setFlow('new-password');
     } catch (err: unknown) {
@@ -85,7 +85,7 @@ function LoginPageContent() {
     e.preventDefault();
     setLoading(true);
     if (newPassword !== confirmNewPassword) {
-      toast.error("Validation Error", {
+      toast.error("Passwords don't match", {
         description: "Passwords do not match."
       });
       setLoading(false);
@@ -94,13 +94,13 @@ function LoginPageContent() {
     
     try {
       await resetPasswordApi(resetToken, newPassword, confirmNewPassword);
-      toast.success("Security credentials updated", {
+      toast.success("Password changed", {
         description: "You may now sign in using your new password."
       });
       setEmail(forgotEmail);
       setFlow('login');
     } catch (err: unknown) {
-      toast.error("Reset Failed", {
+      toast.error("Couldn't change your password", {
         description: getApiErrorMessage(err, "Unable to reset password.")
       });
     } finally {
@@ -140,17 +140,17 @@ function LoginPageContent() {
         setEmailMasked(data.email_masked);
         setTempToken(data.temp_token);
         setDebugCode(data.debug_code || "");
-        toast.success("Verification required", {
-          description: `A dynamic security code has been sent to ${data.email_masked}`
+        toast.success("Check your email", {
+          description: `We've sent a sign-in code to ${data.email_masked}`
         });
       } else {
         toast.success("Welcome back!", {
-          description: `Successfully signed in as ${data.user.name}`
+          description: `You're signed in as ${data.user.name}`
         });
         login(data.access_token, data.user);
       }
     } catch (err: unknown) {
-      toast.error("Authentication Failed", {
+      toast.error("Couldn't sign you in", {
         description: getApiErrorMessage(err, "Check your email and password and try again.")
       });
     } finally {
@@ -163,13 +163,13 @@ function LoginPageContent() {
     setLoading(true);
     try {
       const data = await axiosInstance.post("/login/verify-2fa", { temp_token: tempToken, code });
-      toast.success("Identity Verified!", {
-        description: `Successfully signed in as ${data.data.user.name}`
+      toast.success("Welcome back!", {
+        description: `You're signed in as ${data.data.user.name}`
       });
       login(data.data.access_token, data.data.user);
     } catch (err: unknown) {
-      toast.error("Verification Failed", {
-        description: getApiErrorMessage(err, "Invalid or expired security code.")
+      toast.error("That code didn't work", {
+        description: getApiErrorMessage(err, "The code is wrong or has expired. Please try again.")
       });
     } finally {
       setLoading(false);
@@ -217,7 +217,7 @@ function LoginPageContent() {
               <div className="max-w-md hidden lg:block pb-12">
                  <h2 className="text-3xl font-bold text-white leading-tight mb-4">Helping Africans access the world&apos;s <span className="text-primary bg-white px-2 py-0.5 rounded-lg">best</span> opportunities</h2>
                  <p className="text-slate-300 font-medium leading-relaxed text-sm">
-                    Join talented professionals leveraging authentic stories to win global admissions and career breakthroughs.
+                    Join African professionals using their own stories to win places at top business schools and consulting firms.
                  </p>
               </div>
           </div>
@@ -242,12 +242,12 @@ function LoginPageContent() {
 
                   <form onSubmit={handleVerify2FA} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Verification Code</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Sign-in code</label>
                          <div className="relative">
                             <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="text" 
-                               placeholder="123-456 or Backup Code" 
+                               placeholder="6-digit code or backup code" 
                                value={code}
                                onChange={(e) => setCode(e.target.value)}
                                required 
@@ -258,7 +258,7 @@ function LoginPageContent() {
 
                       {debugCode && (
                          <div className="p-4 bg-amber-500/5 border border-amber-500/10 rounded-2xl text-center space-y-1 animate-pulse">
-                            <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Simulated Verification Code</p>
+                            <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Test code (development only)</p>
                             <code className="text-lg font-mono font-black text-foreground">{debugCode}</code>
                          </div>
                       )}
@@ -296,7 +296,7 @@ function LoginPageContent() {
                <>
                   <div className="mb-8 text-center lg:text-left">
                      <h3 className="text-3xl font-bold text-foreground mb-2">Reset password</h3>
-                     <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll send you a code to reset your password.</p>
                   </div>
 
                   <form onSubmit={handleForgotEmailSubmit} className="space-y-5">
@@ -306,7 +306,7 @@ function LoginPageContent() {
                            <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                            <Input 
                               type="email" 
-                              placeholder="admin@culturemonitor.com" 
+                              placeholder="you@example.com" 
                               value={forgotEmail}
                               onChange={(e) => setForgotEmail(e.target.value)}
                               required 
@@ -354,12 +354,12 @@ function LoginPageContent() {
 
                   <form onSubmit={handleVerifyResetCode} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset Code</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset code</label>
                          <div className="relative">
                             <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="text" 
-                               placeholder="Enter 6-digit Code" 
+                               placeholder="6-digit code" 
                                value={resetCode}
                                onChange={(e) => setResetCode(e.target.value)}
                                required 
@@ -370,7 +370,7 @@ function LoginPageContent() {
 
                       {debugResetCode && (
                          <div className="p-4 bg-amber-500/5 border border-amber-500/10 rounded-2xl text-center space-y-1 animate-pulse">
-                            <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Simulated Password Reset Code</p>
+                            <p className="text-[10px] font-black text-amber-700 uppercase tracking-widest">Test code (development only)</p>
                             <code className="text-lg font-mono font-black text-foreground">{debugResetCode}</code>
                          </div>
                       )}
@@ -404,12 +404,12 @@ function LoginPageContent() {
                <>
                   <div className="mb-8 text-center lg:text-left">
                      <h3 className="text-3xl font-bold text-foreground mb-2">New password</h3>
-                     <p className="text-muted-foreground font-bold text-sm">Please configure a robust security password for your account.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Choose a strong password you haven&apos;t used before.</p>
                   </div>
 
                   <form onSubmit={handleSetNewPassword} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-muted-foreground ml-1">New Password</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">New password</label>
                          <div className="relative">
                             <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
@@ -424,7 +424,7 @@ function LoginPageContent() {
                       </div>
 
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm New Password</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm new password</label>
                          <div className="relative">
                             <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
@@ -447,7 +447,7 @@ function LoginPageContent() {
                           <Loader2 className="animate-spin" size={18} />
                         ) : (
                            <div className="flex items-center justify-center gap-2">
-                             Reset Password and Sign In
+                             Change password and sign in
                              <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
                            </div>
                         )}
@@ -458,10 +458,10 @@ function LoginPageContent() {
                <>
                   <div className="mb-8 text-center lg:text-left">
                      <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-brand rounded-full text-[13px] font-bold mb-4 border border-border">
-                        Secure access
+                        Welcome back
                      </div>
                      <h3 className="text-3xl font-bold text-foreground mb-2">Sign in</h3>
-                     <p className="text-muted-foreground font-bold text-sm">Welcome back. Enter your credentials to access the admin portal.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Sign in to see your bookings and session details.</p>
                   </div>
 
                   <form onSubmit={handleLogin} className="space-y-5">
@@ -471,7 +471,7 @@ function LoginPageContent() {
                            <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                            <Input 
                               type="email" 
-                              placeholder="admin@culturemonitor.com" 
+                              placeholder="you@example.com" 
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               required 
@@ -513,7 +513,7 @@ function LoginPageContent() {
                          <Loader2 className="animate-spin" size={18} />
                        ) : (
                           <div className="flex items-center justify-center gap-2">
-                            Verify and sign in
+                            Sign in
                             <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
                           </div>
                        )}

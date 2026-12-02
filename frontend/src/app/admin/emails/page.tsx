@@ -232,7 +232,7 @@ export default function EmailTemplatesPage() {
         isOpen={previewOpen}
         onClose={() => setPreviewOpen(false)}
         title={preview?.subject || "Preview"}
-        description="Rendered with sample placeholder values and your configured logo."
+        description="Shown with example details and your logo."
         maxWidth="4xl"
       >
         <div className="space-y-4">

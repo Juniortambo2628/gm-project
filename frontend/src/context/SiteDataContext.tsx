@@ -51,7 +51,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
       }
 
       setRetryCount(0);
-      setError(err instanceof Error ? err.message : "Unable to reach the server.");
+      setError(err instanceof Error ? err.message : "We couldn't connect.");
     } finally {
       if (isMounted.current) {
         setIsLoading(false);

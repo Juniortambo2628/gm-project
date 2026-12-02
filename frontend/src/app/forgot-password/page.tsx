@@ -21,11 +21,11 @@ export default function ForgotPasswordPage() {
     try {
       await forgotPassword(email);
       setSubmitted(true);
-      toast.success("Security code generated", {
-        description: `A dynamic verification code has been dispatched to ${email}.`
+      toast.success("Check your email", {
+        description: `We've sent a reset code to ${email}.`
       });
     } catch (err) {
-      toast.error("Request Failed", {
+      toast.error("Couldn't send the code", {
         description: getErrorMessage(err)
       });
     } finally {
@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
           <>
             <div className="mb-8">
               <h3 className="text-3xl font-bold text-foreground mb-2">Reset password</h3>
-              <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
+              <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll send you a code to reset your password.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">

@@ -20,51 +20,56 @@ export default function UserGuidePage() {
   const sections = [
     {
       id: "introduction",
-      title: "Introduction to consultancy",
+      title: "How coaching works",
       icon: BookOpen,
-      content: "This consultancy is a strategic partner designed to help African professionals access global opportunities. By providing real-time insights into admissions frameworks and career trajectories, we empower you to make data-driven decisions that foster personal growth and success."
+      content: "I offer one-to-one coaching for African professionals applying to UK MBA programmes or preparing for consulting interviews. Each session is a focused 60-minute video call built around your goals, your background and the schools or firms you are aiming for.",
+      points: ["One-to-one, with me", "60-minute video calls", "Built around your goals"],
     },
     {
       id: "getting-started",
-      title: "Getting started",
+      title: "Booking a session",
       icon: Zap,
-      content: "To begin, book a strategy session through our portal. Once confirmed, you will be directed to your personalized dashboard where you can see your upcoming sessions, recently shared resources, and progress tracking."
+      content: "Choose the service you need on the booking page, pick a time that suits you, and pay securely by card. You will need a free account so you can see your booking, reschedule and get reminders.",
+      points: ["Pick a service and a time", "Pay securely by card", "Get an email confirmation"],
     },
     {
       id: "sessions",
-      title: "Participating in sessions",
+      title: "Before and during your session",
       icon: CheckCircle2,
-      content: "Sessions are the heart of our consultancy. When a session is booked, it will appear on your dashboard. These interactions are designed to be intensive and impactful. Your active participation is critical for success."
+      content: "Once you have paid, you will get an email with your Zoom link. You can upload your CV, essays or other documents from your booking page so I can read them beforehand. Come with the questions that matter most to you.",
+      points: ["Zoom link by email", "Upload documents in advance", "Bring your questions"],
     },
     {
       id: "anonymity",
       title: "Privacy and confidentiality",
       icon: ShieldCheck,
-      content: "We take your privacy seriously. All client data and session details are strictly confidential. No information is ever shared with third parties without your explicit consent."
+      content: "Everything you share with me, from your documents to what we discuss, stays confidential. I never share your information with anyone without your permission.",
+      points: ["Your documents stay private", "Nothing shared without permission", "Only used for your coaching"],
     },
     {
       id: "analytics",
-      title: "Understanding insights",
+      title: "After your session",
       icon: BarChart3,
-      content: "Clients have access to tailored insights, including admissions probability and career mapping. These visualizations help identify areas of strength and opportunities for improvement in your professional profile."
+      content: "You leave each session with clear next steps. If you would like more support as your application or interview date gets closer, you can book another session at any time from your account.",
+      points: ["Clear next steps", "Book follow-up sessions", "See past bookings in your account"],
     },
     {
       id: "support",
-      title: "Support and help",
+      title: "Getting help",
       icon: HelpCircle,
-      content: "If you encounter any technical issues or have questions about a specific session, please reach out to our team or use the help center link in your sidebar."
+      content: "If something isn't working, or you have a question about a booking, send me a message through the contact page. I reply to every message within 24 hours.",
+      points: ["Use the contact page", "Replies within 24 hours", "Help with bookings and payments"],
     },
   ];
 
   return (
     <PublicLayout
       hero={{
-        title: "Mastering your strategy",
-        subtitle: "Welcome to the official consultancy guide. Whether you are preparing for an MBA application or a career shift, this guide provides everything you need to succeed.",
-        badge: "Latest session update",
+        title: "How coaching works",
+        subtitle: "Everything you need to know about booking, preparing for and getting the most from your coaching sessions.",
+        badge: "Client guide",
         breadcrumbs: [
-          { label: "Resources", path: "/guide" },
-          { label: "User guide" }
+          { label: "Client guide" }
         ],
         ...getHeroProps('guide_hero_bg')
       }}
@@ -75,7 +80,7 @@ export default function UserGuidePage() {
           {/* Sidebar Navigation */}
           <aside className="lg:col-span-3 hidden lg:block sticky top-32 h-fit">
             <div className="space-y-1">
-              <p className="px-4 text-[13px] font-bold text-muted-foreground mb-4 opacity-50">Documentation topics</p>
+              <p className="px-4 text-[13px] font-bold text-muted-foreground mb-4 opacity-50">On this page</p>
               {sections.map(section => (
                 <a 
                   key={section.id}
@@ -91,10 +96,10 @@ export default function UserGuidePage() {
             <div className="mt-12 p-6 bg-primary rounded-[32px] text-primary-foreground shadow-2xl relative overflow-hidden group">
                 <div className="relative z-10">
                     <h4 className="text-lg mb-2 font-bold">Need live help?</h4>
-                    <p className="text-xs text-primary-foreground/70 mb-6 font-bold leading-relaxed">Our support team is available to assist you with your journey.</p>
+                    <p className="text-xs text-primary-foreground/70 mb-6 font-bold leading-relaxed">Have a question? I reply to every message within 24 hours.</p>
                     <Link href="/contact">
                       <button className="w-full h-11 bg-primary-foreground text-primary rounded-xl text-xs shadow-lg transition-transform hover:scale-105 active:scale-95 font-bold">
-                          Contact support
+                          Send a message
                       </button>
                     </Link>
                 </div>
@@ -117,8 +122,8 @@ export default function UserGuidePage() {
                         {section.content}
                       </p>
                       <ul className="space-y-3">
-                        {["Enterprise compliance", "ISO 27001 Certified", "GDPR Compliant"].map((item, i) => (
-                           <li key={i} className="flex items-center gap-3 text-[13px] font-medium underline opacity-60">
+                        {section.points.map((item, i) => (
+                           <li key={i} className="flex items-center gap-3 text-[15px] font-medium text-foreground/80">
                                <CheckCircle2 size={16} className="text-emerald-500" />
                                {item}
                            </li>
@@ -135,8 +140,8 @@ export default function UserGuidePage() {
 
             <CTABanner
               title={<>Ready to transform your <br/><span className="text-brand italic">career?</span></>}
-              description="Join over 5,000 professionals using our consultancy to build world-class portfolios."
-              buttonText="Get started now"
+              description="Book a session and get personal guidance from someone who has been through it."
+              buttonText="Book a session"
               buttonHref="/book"
               variant="card"
             />

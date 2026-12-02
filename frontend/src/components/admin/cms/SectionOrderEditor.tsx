@@ -6,7 +6,7 @@ import { CMSModuleProps } from "./types";
 
 const SECTION_DATA: Record<string, { title: string; desc: string; icon: React.ElementType; color: string }> = {
   hero: {
-    title: "Hero & Services Pathway",
+    title: "Banner & services",
     desc: "Top section containing main brand headlines, backgrounds, and MBA/Consulting quick-link cards.",
     icon: ImageIcon,
     color: "text-amber-500 bg-amber-500/10 border-amber-500/20"
@@ -18,19 +18,19 @@ const SECTION_DATA: Record<string, { title: string; desc: string; icon: React.El
     color: "text-rose-500 bg-rose-500/10 border-rose-500/20"
   },
   credentials: {
-    title: "Credentials & Proof Grid",
+    title: "Credentials",
     desc: "Reorganizable portfolio qualifications, Said Business School, Laidlaw scholarship, and McKinsey fellowships.",
     icon: Award,
     color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20"
   },
   african_coach: {
-    title: "Why an African Coach Advantage",
+    title: "Why an African coach",
     desc: "Professional portrait overlay, unique perspective, and customized value propositions.",
     icon: Globe,
     color: "text-blue-500 bg-blue-500/10 border-blue-500/20"
   },
   cta: {
-    title: "Call-to-Action Booking",
+    title: "Book a session banner",
     desc: "Interactive maroon card that prompts users to book a strategy session.",
     icon: Target,
     color: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20"
@@ -85,9 +85,9 @@ export function SectionOrderEditor({ localSettings, setLocalSettings }: CMSModul
   return (
     <div className="max-w-3xl mx-auto space-y-8 py-4">
       <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
-        <h4 className="font-bold text-sm text-brand italic mb-1">Drag-and-Sort Page Sections</h4>
+        <h4 className="font-bold text-sm text-brand italic mb-1">Drag sections to change their order on the homepage</h4>
         <p className="text-xs text-muted-foreground font-medium leading-relaxed">
-          Grab the handle on the left of any card, drag it to your desired position, and drop it. Click <strong>Apply Changes</strong> to update the live website storefront instantly.
+          Grab the handle on the left of any card, drag it to your desired position, and drop it. Click <strong>Save order</strong> to update the live website storefront instantly.
         </p>
       </div>
 

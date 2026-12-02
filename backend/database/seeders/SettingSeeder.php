@@ -21,7 +21,7 @@ class SettingSeeder extends Seeder
 
             // Communications
             ['key' => 'enable_notifications', 'value' => 'true', 'group' => 'communications', 'type' => 'boolean'],
-            ['key' => 'welcome_message', 'value' => 'Welcome to the Gathoni Mwai Coaching portal.', 'group' => 'communications', 'type' => 'string'],
+            ['key' => 'welcome_message', 'value' => 'Welcome to Gathoni Mwai Coaching.', 'group' => 'communications', 'type' => 'string'],
 
             // Security
             ['key' => 'allow_public_registration', 'value' => 'true', 'group' => 'security', 'type' => 'boolean'],

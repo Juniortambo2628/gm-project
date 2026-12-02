@@ -54,7 +54,7 @@ function RegisterPageContent() {
     try {
       const data = await registerApi({ name, email, password, password_confirmation: passwordConfirmation });
       toast.success("Account created!", {
-        description: "Welcome to the consultancy platform."
+        description: "Welcome! You can now book and manage your sessions."
       });
       login(data.access_token, data.user);
     } catch (err: unknown) {
@@ -106,9 +106,9 @@ function RegisterPageContent() {
              </div>
 
             <div className="max-w-md hidden lg:block text-right self-end">
-               <h2 className="text-4xl font-bold text-white leading-tight mb-4">Empower your <span className="text-primary bg-white px-2 rounded-lg italic text-lg">voice</span> within the workplace</h2>
+               <h2 className="text-4xl font-bold text-white leading-tight mb-4">Your story is your <span className="text-primary bg-white px-2 rounded-lg italic">advantage</span></h2>
                <p className="text-slate-300 font-medium leading-relaxed">
-                  Join a community dedicated to excellence and personal growth. Your journey starts here.
+                  Create an account to book sessions, pay securely and keep track of your coaching in one place.
                </p>
             </div>
          </div>
@@ -121,10 +121,10 @@ function RegisterPageContent() {
          <div className="w-full max-w-md relative z-10">
             <div className="mb-10 text-center lg:text-left">
                <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-brand rounded-full text-[13px] font-bold mb-4 border border-border">
-                  Welcome aboard
+                  Create your account
                </div>
                <h3 className="text-4xl text-foreground mb-2 italic">Register</h3>
-               <p className="text-muted-foreground font-bold text-sm">Fill in the details below to begin your journey.</p>
+               <p className="text-muted-foreground font-bold text-sm">It only takes a minute.</p>
             </div>
 
             <form onSubmit={handleRegister} className="space-y-6">

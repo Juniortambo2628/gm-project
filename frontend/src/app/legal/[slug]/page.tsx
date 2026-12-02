@@ -6,31 +6,31 @@ import { Button } from "@/components/ui/button";
 const legalConfig: Record<string, { title: string; description: string; icon: LucideIcon; status: string; features: string[] }> = {
   "privacy": {
     title: "Privacy policy",
-    description: "Strict data sovereignty guidelines concerning how we protect, store, and process your personal and professional information.",
+    description: "How we collect, use and protect your personal information.",
     icon: ShieldAlert,
-    status: "Last updated V2.4",
-    features: ["End-to-end encryption", "GDPR compliant", "Data sovereignty"]
+    status: "Coming soon",
+    features: ["What we collect", "How we use it", "Your rights"]
   },
   "terms": {
     title: "Terms of service",
-    description: "The contractual agreements and parameters guiding the usage of our consultancy platform and services.",
+    description: "The terms that apply when you use this website and book coaching sessions.",
     icon: FileText,
-    status: "Revision 4.1",
-    features: ["Service SLA", "Usage policy", "Client standards"]
+    status: "Coming soon",
+    features: ["Booking and payment", "Cancelling and rescheduling", "Using this website"]
   },
   "legal": {
-    title: "Legal and compliance",
-    description: "Comprehensive regulatory adherence outlines and formal company operating disclosures.",
+    title: "Legal information",
+    description: "Legal information about Gathoni Mwai Coaching.",
     icon: Scale,
-    status: "Active disclosures",
-    features: ["Data protection", "Privacy focus", "Global standards"]
+    status: "Coming soon",
+    features: ["Business details", "How to contact us", "Raising a concern"]
   },
   "cookies": {
     title: "Cookie policy",
-    description: "Details regarding cookie usage, session tokens, and local cache mechanics required for platform stability.",
+    description: "What cookies this site uses and how you can control them.",
     icon: Cookie,
-    status: "Necessary model",
-    features: ["Consent auditing", "Session only", "Privacy priority"]
+    status: "Coming soon",
+    features: ["Essential cookies", "Analytics cookies", "Your choices"]
   }
 };
 
@@ -81,10 +81,10 @@ export default async function DynamicLegalPage({ params }: { params: Promise<{ s
 
             <div className="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 text-sm leading-loose">
                <p className="mb-6 font-bold">
-                  We are currently organizing and formatting the detailed documentation for this section. The comprehensive {title.toLowerCase()} guidelines will be available for review shortly.
+                  We&apos;re finishing the full {title.toLowerCase()} and will publish it here soon.
                </p>
                <p className="mb-6 font-bold">
-                  If you require immediate access to these agreements or have regulatory concerns, please contact our team directly. All data remains protected under encryption protocols during this transitional phase.
+                  If you have a question about it in the meantime, please get in touch through the contact page and we&apos;ll reply within 24 hours.
                </p>
             </div>
         </div>

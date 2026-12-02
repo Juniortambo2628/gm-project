@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       localStorage.removeItem("auth_token");
       setUser(null);
-      toast.success("Signed out safely.");
+      toast.success("You've been signed out.");
       // Force a full refresh to clear all application state and prevent loops
       window.location.href = "/";
     }

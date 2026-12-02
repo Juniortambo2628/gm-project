@@ -110,14 +110,14 @@ export default function ConsultingPrepPage() {
                     )}
                   </h2>
                   <p className="text-xl text-muted-foreground font-medium leading-relaxed">
-                    {getSetting('consulting_description', "Generic prep platforms teach you logic. I teach you impact. I help African candidates leverage their unique market knowledge as a decisive advantage in the interview room.")}
+                    {getSetting('consulting_description', "Generic prep platforms teach you logic. I teach you impact. I help African candidates use what they know about their own markets as a real advantage in the interview room.")}
                   </p>
                </div>
 
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="p-6 bg-secondary/20 rounded-2xl border border-border group hover:border-primary/20 transition-all">
                      <IconBlock icon={Zap} className="mb-4 group-hover:scale-110 transition-transform" />
-                     <h4 className="text-xl font-bold mb-2">The mock flow</h4>
+                     <h4 className="text-xl font-bold mb-2">How a mock interview works</h4>
                      <p className="text-sm font-medium text-muted-foreground">Mock case → Detailed feedback → Personal improvement plan.</p>
                   </div>
                   <div className="p-6 bg-secondary/20 rounded-2xl border border-border group hover:border-primary/20 transition-all">
@@ -159,7 +159,7 @@ export default function ConsultingPrepPage() {
             </div>
             
             <h2 className="text-3xl md:text-5xl font-bold mb-8 italic leading-tight relative z-10">
-               Leverage your <br/><span className="text-white/50">market intelligence</span>
+               Use your <br/><span className="text-white/50">local knowledge</span>
              </h2>
             <div className="space-y-6 text-xl font-medium text-white/80 leading-relaxed max-w-3xl border-l-4 border-white pl-8 relative z-10">
                <p>

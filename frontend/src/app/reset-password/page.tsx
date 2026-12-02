@@ -30,11 +30,11 @@ function ResetPasswordContent() {
       const data = await verifyResetCode(tempToken || "", code);
       setResetToken(data.reset_token);
       setStep("password");
-      toast.success("Code verified successfully!", {
-        description: "Please configure your new security credentials."
+      toast.success("Code accepted", {
+        description: "Now choose a new password."
       });
     } catch (err) {
-      toast.error("Verification Failed", {
+      toast.error("That code didn't work", {
         description: getErrorMessage(err)
       });
     } finally {
@@ -45,18 +45,18 @@ function ResetPasswordContent() {
   const handleSetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
-      toast.error("Validation Error", { description: "Passwords do not match." });
+      toast.error("Passwords don't match", { description: "Please type the same password in both boxes." });
       return;
     }
     setLoading(true);
     try {
       await resetPassword(resetToken, newPassword, confirmPassword);
-      toast.success("Security credentials updated", {
+      toast.success("Password changed", {
         description: "You may now sign in using your new password."
       });
       router.push("/login");
     } catch (err) {
-      toast.error("Reset Failed", {
+      toast.error("Couldn't change your password", {
         description: getErrorMessage(err)
       });
     } finally {
@@ -101,22 +101,22 @@ function ResetPasswordContent() {
                 </div>
               )}
               <div className="space-y-1.5">
-                <label className="text-[13px] font-bold text-muted-foreground ml-1">Temporary token (optional)</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Link code from your email (optional)</label>
                 <Input 
                   type="text"
-                  placeholder="Paste temporary token if provided"
+                  placeholder="Paste it here if your email included one"
                   value={tempToken}
                   onChange={(e) => setTempToken(e.target.value)}
                   className="h-12 bg-card border-border rounded-xl shadow-sm font-medium text-foreground"
                 />
               </div>
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset Code</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset code</label>
                 <div className="relative">
                   <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
                     type="text" 
-                    placeholder="Enter 6-digit code" 
+                    placeholder="6-digit code" 
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     required 
@@ -133,7 +133,7 @@ function ResetPasswordContent() {
                 {loading ? (
                   <Loader2 className="animate-spin" size={18} />
                 ) : (
-                  "Verify and Proceed"
+                  "Continue"
                 )}
               </Button>
             </form>
@@ -142,12 +142,12 @@ function ResetPasswordContent() {
           <>
             <div className="mb-8">
               <h3 className="text-3xl font-bold text-foreground mb-2">New password</h3>
-              <p className="text-muted-foreground font-bold text-sm">Please configure a robust security password for your account.</p>
+              <p className="text-muted-foreground font-bold text-sm">Choose a strong password you haven&apos;t used before.</p>
             </div>
 
             <form onSubmit={handleSetPassword} className="space-y-5">
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-muted-foreground ml-1">New Password</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">New password</label>
                 <div className="relative">
                   <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
@@ -162,7 +162,7 @@ function ResetPasswordContent() {
               </div>
 
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm New Password</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm new password</label>
                 <div className="relative">
                   <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
@@ -184,7 +184,7 @@ function ResetPasswordContent() {
                 {loading ? (
                   <Loader2 className="animate-spin" size={18} />
                 ) : (
-                  "Reset Password and Sign In"
+                  "Change password and sign in"
                 )}
               </Button>
             </form>

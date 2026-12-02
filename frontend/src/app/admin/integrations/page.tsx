@@ -175,8 +175,8 @@ export default function IntegrationsPage() {
 
   return (
     <AdminListPage
-      title="API Integrations"
-      description="Verify connectivity for all external services configured in this application."
+      title="Connected services"
+      description="Check that the services the website relies on (payments, email, calendar) are working."
       isLoading={loading}
     >
       <div className="space-y-8">
@@ -385,11 +385,10 @@ export default function IntegrationsPage() {
 
         {/* Info Footer */}
         <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
-          <p className="text-xs font-bold text-brand uppercase tracking-widest mb-1">About Integration Testing</p>
+          <p className="text-xs font-bold text-brand uppercase tracking-widest mb-1">About these checks</p>
           <p className="text-xs text-muted-foreground font-medium leading-relaxed">
-            Each integration is tested by checking configuration and attempting a real connection.
-            Errors indicate missing .env values. Warnings suggest partial configuration or services running in development mode.
-            Run all tests after updating environment variables to verify connectivity.
+            Each check tries a real connection to the service. A red result means a setting is missing on the server;
+            amber means it is only partly set up or running in test mode. If anything is red, send a screenshot to your developer.
           </p>
         </div>
       </div>

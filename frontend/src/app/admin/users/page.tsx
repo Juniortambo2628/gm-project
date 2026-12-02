@@ -60,7 +60,7 @@ export default function UserManagementPage() {
   const deleteUser = async (id: number) => {
     if (id === currentUser?.id) {
       toast.error("Security Restriction", {
-        description: "Self-deletion is blocked. Contact system admin."
+        description: "You can't deactivate your own account."
       });
       return;
     }

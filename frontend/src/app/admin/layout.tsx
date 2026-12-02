@@ -166,7 +166,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     />
                     <div>
                        <h1 className="text-[13px] font-black text-foreground tracking-wider leading-none uppercase">{getSetting('site_name', "Consultancy")}</h1>
-                       <p className="text-[10px] font-bold text-brand tracking-wide uppercase mt-1">Admin system</p>
+                       <p className="text-[10px] font-bold text-brand tracking-wide uppercase mt-1">Admin</p>
                     </div>
               </div>
           </Link>
@@ -362,7 +362,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                            className="w-full p-2.5 rounded-xl text-left text-xs font-bold text-muted-foreground hover:text-foreground hover:bg-muted/40 flex items-center gap-3 transition-all"
                          >
                             <Settings size={14} className="text-muted-foreground/60" />
-                            <span>System Settings</span>
+                            <span>Website settings</span>
                          </Link>
                          <Link 
                            href="/" 

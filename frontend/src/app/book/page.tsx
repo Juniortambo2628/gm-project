@@ -254,12 +254,12 @@ function BookingPageContent() {
       } else {
         setPaymentError(result.message || "We could not start checkout. Please try again.");
         toast.error("Payment error", {
-          description: result.message || "Could not initialize payment. Please try again.",
+          description: result.message || "We couldn't start the payment. Please try again.",
         });
         setIsRedirecting(false);
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Could not initialize payment. Please try again.";
+      const message = err instanceof Error ? err.message : "We couldn't start the payment. Please try again.";
       setPaymentError(message);
       toast.error("Payment error", { description: message });
       setIsRedirecting(false);
@@ -270,8 +270,8 @@ function BookingPageContent() {
     <PublicLayout
       hero={{
         title: getSetting('book_hero_title', "Secure your session"),
-        subtitle: getSetting('book_hero_subtitle', "Choose your pathway, pick a time that works for you, then pay securely via Stripe."),
-        badge: "Booking system",
+        subtitle: getSetting('book_hero_subtitle', "Choose a service, pick a time that suits you, then pay securely by card."),
+        badge: "Book a session",
         breadcrumbs,
         ...getHeroProps('book_hero_bg')
       }}
@@ -462,7 +462,7 @@ function BookingPageContent() {
                     <CheckCircle2 size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-blue-900 dark:text-blue-400 text-sm italic">Automated flow</h4>
+                    <h4 className="font-bold text-blue-900 dark:text-blue-400 text-sm italic">What happens next</h4>
                     <p className="text-xs text-blue-800/60 dark:text-blue-400/60 font-medium leading-relaxed mt-1">
                       Pick your time slot first — payment is the last step. Once paid, you will receive an automated confirmation with your Zoom link and preparation notes.
                     </p>

@@ -75,18 +75,18 @@ export default function AfricaPage() {
             {[
               {
                 icon: Heart,
-                title: "Shared Identity",
-                desc: "I understand the cultural nuances and systemic hurdles that are specific to African education and employment systems."
+                title: "I know where you're coming from",
+                desc: "I understand the challenges that are specific to African schools and workplaces, because I went through them too."
               },
               {
                 icon: ShieldCheck,
-                title: "Strategic Defense",
-                desc: "I know how to preemptively address common biases by framing your regional achievements as global-level excellence."
+                title: "Getting ahead of bias",
+                desc: "I help you present what you achieved at home in a way that global schools and firms immediately recognise."
               },
               {
                 icon: Zap,
-                title: "Network Synergy",
-                desc: "You join a community of African professionals who are breaking into the same elite spaces, sharing insights and openings."
+                title: "A network that helps",
+                desc: "You join other African professionals aiming for the same schools and firms, who share advice and opportunities."
               }
             ].map((pillar, i) => (
               <div key={i} className="group p-8 bg-background border-2 border-border rounded-2xl hover:border-primary/40 transition-all duration-500 shadow-xl hover:-translate-y-1">

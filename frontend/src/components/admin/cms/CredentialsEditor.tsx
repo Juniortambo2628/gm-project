@@ -57,8 +57,8 @@ export function CredentialsEditor({ localSettings, setLocalSettings }: CMSModule
     <div className="pt-8 border-t border-border space-y-6">
       <div className="flex items-center justify-between border-b pb-4">
         <div>
-          <h4 className="text-md font-bold text-foreground">Interactive Credentials Builder</h4>
-          <p className="text-xs text-muted-foreground italic">Add or edit credentials dynamically without touching JSON code.</p>
+          <h4 className="text-md font-bold text-foreground">Credentials</h4>
+          <p className="text-xs text-muted-foreground italic">Add, edit or remove the achievements shown on your homepage.</p>
         </div>
         <Button type="button" onClick={addItem} className="rounded-full h-10 px-5 font-bold text-xs gap-2">
           <Plus size={14} /> Add Credential
@@ -75,7 +75,7 @@ export function CredentialsEditor({ localSettings, setLocalSettings }: CMSModule
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2 col-span-2">
-                <label className="text-[9px] font-black uppercase text-muted-foreground tracking-wider">Icon Type</label>
+                <label className="text-[9px] font-black uppercase text-muted-foreground tracking-wider">Icon</label>
                 <select
                   value={item.icon}
                   onChange={(e) => updateItem(idx, "icon", e.target.value)}
