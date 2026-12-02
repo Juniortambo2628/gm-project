@@ -21,8 +21,13 @@ export interface BlogPost {
   id?: number;
   title: string;
   slug?: string;
+  /** "external" posts are shared links to articles published elsewhere. */
+  type?: 'original' | 'external';
+  external_url?: string | null;
+  source_name?: string | null;
+  source_logo_path?: string | null;
   excerpt: string;
-  content: string;
+  content?: string | null;
   image_path?: string;
   status: 'draft' | 'published';
   published_at?: string;
@@ -35,6 +40,8 @@ export interface Service {
   name: string;
   type: 'mba' | 'consulting' | 'discovery';
   price: number;
+  /** Display-only regular price, shown struck through when higher than `price`. */
+  compare_at_price?: number | string | null;
   currency: string;
   duration?: string;
   features: string[];
@@ -209,6 +216,19 @@ export function getErrorMessage(error: unknown): string {
 export async function getSiteContent(): Promise<SiteContentResponse> {
   const res = await axiosInstance.get("/site-content");
   return res.data;
+}
+
+export function isExternalPost(post: Pick<BlogPost, 'type' | 'external_url'>): boolean {
+  return post.type === 'external' && !!post.external_url;
+}
+
+export interface LinkPreview {
+  external_url: string;
+  title: string;
+  excerpt: string;
+  image_path: string | null;
+  source_name: string;
+  source_logo_path: string | null;
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {

@@ -15,6 +15,7 @@ class ServiceResource extends JsonResource
             'type' => $this->type,
             'duration' => $this->duration,
             'price' => $this->price,
+            'compare_at_price' => $this->compare_at_price,
             'currency' => $this->currency,
             'features' => $this->features,
             'is_active' => $this->is_active,

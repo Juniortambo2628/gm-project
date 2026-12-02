@@ -13,6 +13,7 @@ import { AdminListPage } from "@/components/admin/AdminListPage";
 import { ConfirmDeleteDialog } from "@/components/admin/ConfirmDeleteDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Service } from "@/lib/api";
+import { isAxiosError } from "@/lib/utils";
 
 export default function ServicesManagementPage() {
   const { services, refreshCMSContent, isLoading: cmsLoading } = useCMSContent();
@@ -43,8 +44,11 @@ export default function ServicesManagementPage() {
       }
       toast.success("Service updated");
       refreshCMSContent();
-    } catch {
-      toast.error("Failed to save service");
+    } catch (error) {
+      const priceError = isAxiosError(error)
+        ? (error.response?.data as { errors?: Record<string, string[]> } | undefined)?.errors?.compare_at_price?.[0]
+        : undefined;
+      toast.error(priceError ? "Regular price must be higher than the price charged" : "Failed to save service");
     } finally {
       setSaving(false);
     }
@@ -90,7 +94,7 @@ export default function ServicesManagementPage() {
       title="Service Packages"
       description="Manage your MBA Admissions and Consulting Interview packages."
       action={
-        <Button onClick={() => setLocalServices([{ id: 0, name: '', price: 0, type: 'mba', features: [], description: '', is_active: true, duration: '60 Min', currency: 'GBP' }, ...localServices])} className="rounded-full px-8 h-12 shadow-lg shadow-primary/20">
+        <Button onClick={() => setLocalServices([{ id: 0, name: '', price: 0, compare_at_price: null, type: 'mba', features: [], description: '', is_active: true, duration: '60 Min', currency: 'GBP' }, ...localServices])} className="rounded-full px-8 h-12 shadow-lg shadow-primary/20">
            <Plus className="mr-2" size={18} /> Add new package
         </Button>
       }
@@ -160,15 +164,31 @@ export default function ServicesManagementPage() {
                         placeholder="e.g. Comprehensive MBA Package"
                       />
                    </div>
-                   <div className="grid grid-cols-3 gap-4">
+                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <div className="space-y-3">
-                         <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest ml-1">Price</label>
+                         <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest ml-1">Price charged</label>
                          <Input 
                            type="number"
                            value={service.price} 
                             onChange={(e) => {
                               const updated = [...localServices];
                               updated[i].price = Number(e.target.value);
+                              setLocalServices(updated);
+                            }}
+                           className="h-14 font-bold bg-muted/30 border-none rounded-2xl text-xl px-6" 
+                         />
+                      </div>
+                      <div className="space-y-3">
+                         <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest ml-1">Regular price</label>
+                         <Input 
+                           type="number"
+                           min={0}
+                           value={service.compare_at_price ?? ''} 
+                           placeholder="Optional"
+                           title="Shown struck through next to the price charged. Leave empty for no offer."
+                            onChange={(e) => {
+                              const updated = [...localServices];
+                              updated[i].compare_at_price = e.target.value === '' ? null : Number(e.target.value);
                               setLocalServices(updated);
                             }}
                            className="h-14 font-bold bg-muted/30 border-none rounded-2xl text-xl px-6" 

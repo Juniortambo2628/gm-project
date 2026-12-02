@@ -15,6 +15,7 @@ class Service extends Model
         'type',
         'duration',
         'price',
+        'compare_at_price',
         'currency',
         'features',
         'is_active',

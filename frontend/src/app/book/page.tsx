@@ -14,7 +14,7 @@ import { PublicLayout } from "@/components/layout/PublicLayout";
 import { FormFeedback } from "@/components/ui/FormFeedback";
 import { countries } from "@/lib/data/countries";
 import { createCheckoutSession, reserveBookingSlot } from "@/lib/api";
-import { formatCurrency } from "@/lib/utils";
+import { PriceTag } from "@/components/ui/PriceTag";
 import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -314,10 +314,13 @@ function BookingPageContent() {
                       <IconBlock icon={ServiceIcon} className={selectedService?.id === s.id ? 'bg-primary text-white' : 'bg-secondary text-primary'} />
                       <div>
                         <p className="font-bold italic">{s.name}</p>
-                        <p className="text-2xl font-bold text-primary">
-                          {formatCurrency(Number(s.price), s.currency)}{ ' ' }
-                          <span className="text-[10px] opacity-40 font-bold"> / hr</span>
-                        </p>
+                        <PriceTag
+                          amount={s.price}
+                          compareAt={s.compare_at_price}
+                          currency={s.currency}
+                          className="mt-1"
+                          suffix={<span className="text-[10px] opacity-40 font-bold">/ hr</span>}
+                        />
                       </div>
                     </button>
                   );

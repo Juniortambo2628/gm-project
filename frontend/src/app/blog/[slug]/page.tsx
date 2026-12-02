@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Calendar, User } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublicLayout } from "@/components/layout/PublicLayout";
-import { getBlogPost } from "@/lib/api";
+import { getBlogPost, isExternalPost } from "@/lib/api";
 import { Metadata } from "next";
 
 interface BlogPostPageProps {
@@ -63,16 +63,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
           <div className="flex items-center gap-2">
             <User size={12} className="text-primary" />
-            Gathoni Mwai
+            {isExternalPost(post) ? post.source_name : "Gathoni Mwai"}
           </div>
         </div>
 
-        <article className="prose prose-lg dark:prose-invert max-w-none">
-          <div
-            className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed whitespace-pre-wrap"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        </article>
+        {isExternalPost(post) ? (
+          <div className="p-8 md:p-10 bg-card border-2 border-border rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p className="text-lg text-muted-foreground font-medium leading-relaxed">
+              This article was published by {post.source_name || "another site"}.
+            </p>
+            <a href={post.external_url!} target="_blank" rel="noopener noreferrer">
+              <Button className="rounded-full font-bold text-xs px-8 h-12">
+                Read on {post.source_name || "the original site"} <ArrowUpRight size={14} className="ml-2" />
+              </Button>
+            </a>
+          </div>
+        ) : (
+          <article className="prose prose-lg dark:prose-invert max-w-none">
+            <div
+              className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed whitespace-pre-wrap"
+              dangerouslySetInnerHTML={{ __html: post.content ?? "" }}
+            />
+          </article>
+        )}
 
         <div className="mt-16 pt-10 border-t border-border">
           <Link href="/blog">

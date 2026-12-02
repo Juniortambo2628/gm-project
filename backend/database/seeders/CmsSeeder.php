@@ -53,6 +53,7 @@ class CmsSeeder extends Seeder
             'type' => 'mba',
             'duration' => '60 Min',
             'price' => 17,
+            'compare_at_price' => 150,
             'currency' => 'GBP',
             'is_active' => true,
             'features' => [
@@ -70,6 +71,7 @@ class CmsSeeder extends Seeder
             'type' => 'consulting',
             'duration' => '60 Min',
             'price' => 19,
+            'compare_at_price' => 150,
             'currency' => 'GBP',
             'is_active' => true,
             'features' => [
