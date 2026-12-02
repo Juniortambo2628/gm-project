@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Scale, ShieldCheck, FileText, Cookie, type LucideIcon } from "lucide-react";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 /**
  * Draft legal documents.
@@ -293,8 +294,8 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 between pages. It is removed when you sign out.
               </li>
               <li>
-                <strong>Your cookie choice:</strong> we remember the choice you made in our cookie banner, so we do not
-                ask you again on every visit.
+                <strong>Your cookie choice:</strong> we remember the choice you made in our cookie banner, and when you
+                made it, so we do not ask you again on every visit.
               </li>
             </ul>
             <p>
@@ -327,11 +328,19 @@ export const legalDocuments: Record<string, LegalDocument> = {
         id: "your-choices",
         heading: "Your choices",
         body: (
-          <p>
-            When you first visit, our cookie banner lets you accept or reject optional cookies. To change your choice
-            later, clear this website&apos;s data in your browser settings and the banner will appear again. You can
-            also block cookies in your browser, but you will then not be able to sign in or book a session.
-          </p>
+          <>
+            <p>
+              When you first visit, our cookie banner lets you accept or reject optional cookies. Nothing optional is
+              switched on unless you accept it. You can change your choice at any time using the{" "}
+              <CookieSettingsButton className="font-semibold text-brand underline underline-offset-4 hover:no-underline">
+                cookie settings
+              </CookieSettingsButton>{" "}
+              link, which is also at the bottom of every page.
+            </p>
+            <p>
+              You can also block cookies in your browser, but you will then not be able to sign in or book a session.
+            </p>
+          </>
         ),
       },
       {

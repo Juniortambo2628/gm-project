@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { GraduationCap, Briefcase, MapPin, Phone, MessageSquare, CheckCircle2, Globe, Loader2, CalendarCheck } from "lucide-react";
+import { GraduationCap, Briefcase, MessageSquare, CheckCircle2, Globe, Loader2, CalendarCheck } from "lucide-react";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { useCMSContent } from "@/context/CMSContentContext";
 import { useAuth } from "@/context/AuthContext";
@@ -12,7 +12,6 @@ import { IconBlock } from "@/components/ui/IconBlock";
 import dynamic from "next/dynamic";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { FormFeedback } from "@/components/ui/FormFeedback";
-import { countries } from "@/lib/data/countries";
 import { createCheckoutSession, reserveBookingSlot } from "@/lib/api";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { toast } from "sonner";
@@ -63,9 +62,6 @@ interface ReservedSlot {
 type BookingFormData = {
   name: string;
   email: string;
-  phone: string;
-  location: string;
-  expectations: string;
 };
 
 const PENDING_BOOKING_KEY = "gm_pending_booking";
@@ -113,12 +109,9 @@ function BookingPageContent() {
   const [reservedSlot, setReservedSlot] = useState<ReservedSlot | null>(pendingBooking?.slot ?? null);
   const payButtonRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState<BookingFormData>(() => ({
-    name: "",
-    email: "",
-    phone: "",
-    location: "",
-    expectations: "",
-    ...pendingBooking?.form,
+    // Only name and email are collected; ignore any older saved fields.
+    name: pendingBooking?.form?.name ?? "",
+    email: pendingBooking?.form?.email ?? "",
   }));
 
   // Prefill from the signed-in profile so the checkout email matches the account
@@ -217,7 +210,7 @@ function BookingPageContent() {
 
   if (!mounted) return null;
 
-  const detailsComplete = !!(formData.email && formData.name && formData.phone) && isAuthenticated;
+  const detailsComplete = !!(formData.email && formData.name) && isAuthenticated;
   const slotReserved = !!reservedSlot && reservedSlot.serviceId === selectedService?.id;
   const canPay = detailsComplete && slotReserved;
   // Availability shows once details are in, so clients only pay for a time that works.
@@ -356,53 +349,6 @@ function BookingPageContent() {
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
                     />
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-                   <div className="space-y-2">
-                      <Label className="text-[10px] font-bold text-muted-foreground ml-1">Phone number</Label>
-                      <div className="relative">
-                         <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/40">
-                            <Phone size={18} />
-                         </div>
-                         <Input 
-                            placeholder="+254 7XX XXX XXX"
-                            required
-                            className="h-14 pl-12 rounded-2xl bg-secondary/50 border-none focus:ring-2 focus:ring-primary/20 font-medium"
-                            value={formData.phone}
-                            onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                         />
-                      </div>
-                   </div>
-                   
-                   <div className="space-y-2">
-                      <Label className="text-[10px] font-bold text-muted-foreground ml-1">Current location</Label>
-                      <div className="relative">
-                         <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/40 pointer-events-none">
-                            <MapPin size={18} />
-                         </div>
-                         <select 
-                           className="w-full h-14 pl-12 rounded-2xl bg-secondary/50 border-none focus:ring-2 focus:ring-primary/20 font-medium appearance-none outline-none"
-                           value={formData.location}
-                           onChange={(e) => setFormData({...formData, location: e.target.value})}
-                           required
-                         >
-                            <option value="">Select country</option>
-                            {countries.map(c => <option key={c} value={c}>{c}</option>)}
-                         </select>
-                      </div>
-                   </div>
-                </div>
-
-                <div className="space-y-2 relative z-10">
-                  <Label className="text-[10px] font-bold text-muted-foreground ml-1">What are your expectations for this session?</Label>
-                  <textarea 
-                    className="w-full min-h-[120px] p-6 rounded-2xl bg-secondary/50 border-none focus:ring-2 focus:ring-primary/20 font-medium outline-none resize-none"
-                    placeholder="Tell me a bit about your background and what you're hoping to achieve..."
-                    value={formData.expectations}
-                    onChange={(e) => setFormData({...formData, expectations: e.target.value})}
-                    required
-                  />
                 </div>
 
                   {!authLoading && !isAuthenticated ? (
