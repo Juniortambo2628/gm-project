@@ -63,7 +63,7 @@ export function ImagePositioner({ src, position, onChange, className }: ImagePos
     <Card className={cn("rounded-2xl border shadow-sm overflow-hidden bg-card", className)}>
       <div className="flex items-center justify-between p-4 border-b bg-muted/20">
         <div className="flex items-center gap-2">
-          <Move size={16} className="text-primary" />
+          <Move size={16} className="text-brand" />
           <span className="text-xs font-black uppercase tracking-widest text-muted-foreground">
             Focal Point Positioner
           </span>

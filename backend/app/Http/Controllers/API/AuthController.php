@@ -56,7 +56,7 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['Given credentials are incorrect.'],
+                'email' => ['The email address or password is incorrect.'],
             ]);
         }
 
@@ -240,7 +240,7 @@ class AuthController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Security reset code dispatched.',
+            'message' => 'We\'ve sent you a reset code.',
             'temp_token' => encrypt(['user_id' => $user->id, 'expires_at' => now()->addMinutes(15)->timestamp]),
         ]);
     }
@@ -305,7 +305,7 @@ class AuthController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Security credentials updated successfully.',
+            'message' => 'Your password has been changed.',
         ]);
     }
 }

@@ -188,7 +188,7 @@ export default function AdminDashboard() {
                       <p className="text-sm font-bold leading-none">{t.email}</p>
                       <p className="text-xs text-muted-foreground font-medium">{new Date(t.created_at).toLocaleDateString()} · Appointment: {t.appointment?.status ?? "not linked"}</p>
                     </div>
-                    <div className="font-bold text-primary">{formatCurrency(t.amount, t.currency)}</div>
+                    <div className="font-bold text-brand">{formatCurrency(t.amount, t.currency)}</div>
                   </div>
                 )) : (
                   <p className="text-sm text-muted-foreground italic text-center py-4">No transactions yet.</p>

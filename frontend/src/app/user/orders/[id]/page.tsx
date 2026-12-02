@@ -91,7 +91,7 @@ export default function OrderDetailPage() {
     <PublicLayout>
       <main className="max-w-3xl mx-auto px-6 py-32">
         <div className="mb-8">
-          <Link href="/user" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline py-2">
+          <Link href="/user" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline py-2">
             <ArrowLeft size={18} /> Back to orders
           </Link>
           <h1 className="text-3xl md:text-4xl font-bold mt-4">Order #{id}</h1>
@@ -100,7 +100,7 @@ export default function OrderDetailPage() {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-12 h-12 text-primary animate-spin" />
+            <Loader2 className="w-12 h-12 text-brand animate-spin" />
           </div>
         ) : !booking ? (
           <Card className="rounded-3xl border shadow-sm text-center py-16">
@@ -124,7 +124,7 @@ export default function OrderDetailPage() {
                       ? 'bg-green-100 text-green-700'
                       : booking.status === 'pending'
                       ? 'bg-yellow-100 text-yellow-700'
-                      : 'bg-gray-100 text-gray-700'
+                      : 'bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300'
                   }`}>
                     {booking.status}
                   </span>
@@ -133,21 +133,21 @@ export default function OrderDetailPage() {
               <CardContent className="p-8 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex items-start gap-4">
-                    <Calendar className="text-primary mt-1" size={20} />
+                    <Calendar className="text-brand mt-1" size={20} />
                     <div>
                       <p className="text-xs font-bold uppercase text-muted-foreground">Booked on</p>
                       <p className="font-semibold">{formatBookedDate(booking.created_at)}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <CreditCard className="text-primary mt-1" size={20} />
+                    <CreditCard className="text-brand mt-1" size={20} />
                     <div>
                       <p className="text-xs font-bold uppercase text-muted-foreground">Amount</p>
                       <p className="font-semibold">{amountLabel}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4 sm:col-span-2">
-                    <CheckCircle className="text-primary mt-1" size={20} />
+                    <CheckCircle className="text-brand mt-1" size={20} />
                     <div className="min-w-0">
                       <p className="text-xs font-bold uppercase text-muted-foreground">Reference</p>
                       <p className="font-semibold text-sm break-all">{reference}</p>
@@ -195,14 +195,14 @@ export default function OrderDetailPage() {
                 <CardContent className="p-8">
                   <p className="text-sm font-semibold">Scheduling link not yet configured for this service.</p>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Please <Link href="/contact" className="text-primary underline">contact us</Link> and we&apos;ll get you on the calendar.
+                    Please <Link href="/contact" className="text-brand underline">contact us</Link> and we&apos;ll get you on the calendar.
                   </p>
                 </CardContent>
               </Card>
             ) : null}
 
             {paid && booking.appointment && <Card className="rounded-3xl border shadow-sm">
-              <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><FileUp className="text-primary" size={20} /> Appointment documents</CardTitle><p className="text-sm text-muted-foreground">Upload preparation materials or return here to add more later.</p></CardHeader>
+              <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><FileUp className="text-brand" size={20} /> Appointment documents</CardTitle><p className="text-sm text-muted-foreground">Upload preparation materials or return here to add more later.</p></CardHeader>
               <CardContent className="space-y-4">
                 <Button type="button" onClick={openDocumentUpload} disabled={gettingUploadLink} className="min-h-11 rounded-xl">{gettingUploadLink ? <Loader2 className="mr-2 animate-spin" size={16} /> : <FileUp className="mr-2" size={16} />}Upload or manage documents</Button>
                 {booking.appointment.documents?.length ? <ul className="space-y-2 border-t pt-4"><li className="text-sm font-semibold">Received ({booking.appointment.documents.length})</li>{booking.appointment.documents.map((file) => <li key={file.id} className="flex items-center gap-2 text-sm text-muted-foreground"><FileText size={15} />{file.name}<span className="text-xs">· {(file.size_bytes / 1048576).toFixed(1)} MB</span></li>)}</ul> : <p className="text-sm text-muted-foreground">No documents shared yet.</p>}

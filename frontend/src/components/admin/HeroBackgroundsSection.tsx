@@ -67,7 +67,7 @@ export default function HeroBackgroundsSection({
 
   return (
     <div className="space-y-6">
-      <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2">
+      <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2">
         <Smartphone size={16} /> Page Backgrounds (Desktop + Mobile)
       </h4>
       <div className="h-[600px] overflow-y-auto pr-2 space-y-6 custom-scrollbar">
@@ -190,7 +190,7 @@ function PositionControls({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Move size={14} className="text-primary" />
+          <Move size={14} className="text-brand" />
           <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
             Focal Point
           </span>
@@ -268,7 +268,7 @@ function PositionControls({
               onChange({ ...position, mobile_x: 50, mobile_y: 50 });
             }
           }}
-          className="text-[10px] font-bold text-primary hover:underline"
+          className="text-[10px] font-bold text-brand hover:underline"
         >
           Reset to center
         </button>

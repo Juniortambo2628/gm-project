@@ -95,7 +95,7 @@ export default function FilePondUploader({
     <div className="filepond-wrapper space-y-4">
       {/* Label and status */}
       <div className="flex items-center justify-between px-1">
-        <p className="text-[10px] font-black uppercase tracking-widest text-primary/60">{label}</p>
+        <p className="text-[10px] font-black uppercase tracking-widest text-brand/60">{label}</p>
         {currentValue && (
           <span className="text-[8px] font-bold text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
             Configured
@@ -143,7 +143,7 @@ export default function FilePondUploader({
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-primary shrink-0"
+              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-brand shrink-0"
               title="Download file"
               onClick={() => {
                 if (storagePath) {

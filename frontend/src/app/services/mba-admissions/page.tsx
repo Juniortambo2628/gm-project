@@ -104,9 +104,9 @@ export default function MBAAdmissionsPage() {
               <div className="space-y-4">
                 <h2 className="text-4xl md:text-5xl font-bold">
                   {getSetting('mba_headline', '') ? (
-                    <>{String(getSetting('mba_headline', '')).split(' ').slice(0, -2).join(' ')} <span className="text-primary italic underline underline-offset-8 decoration-primary/20">{String(getSetting('mba_headline', '')).split(' ').slice(-2).join(' ')}</span></>
+                    <>{String(getSetting('mba_headline', '')).split(' ').slice(0, -2).join(' ')} <span className="text-brand italic underline underline-offset-8 decoration-primary/20">{String(getSetting('mba_headline', '')).split(' ').slice(-2).join(' ')}</span></>
                   ) : (
-                    <>Your African story is <span className="text-primary italic underline underline-offset-8 decoration-primary/20">an asset.</span></>
+                    <>Your African story is <span className="text-brand italic underline underline-offset-8 decoration-primary/20">an asset.</span></>
                   )}
                 </h2>
                 <p className="text-xl text-muted-foreground font-medium leading-relaxed">
@@ -156,7 +156,7 @@ export default function MBAAdmissionsPage() {
                   ))}
                </div>
                
-                <div className="mt-12 p-6 bg-primary/5 rounded-3xl border border-primary/10 italic text-sm font-medium text-primary/70">
+                <div className="mt-12 p-6 bg-primary/5 rounded-3xl border border-primary/10 italic text-sm font-medium text-brand/70">
                   &ldquo;Special focus on the UK&apos;s most competitive business schools where my firsthand experience can give you the edge.&rdquo;
                 </div>
             </div>
@@ -173,7 +173,7 @@ export default function MBAAdmissionsPage() {
               Scholarship focused <br/><span className="text-white/60">African opportunities</span>
             </h2>
             <p className="text-lg font-medium text-white/80 max-w-2xl mx-auto mb-10 relative z-10">
-              As a Laidlaw Scholar (100% funding), I prioritize helping African candidates identity and win top-tier scholarships.
+              As a Laidlaw Scholar (100% funding), I focus on helping African candidates find and win top scholarships.
             </p>
             <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 text-sm font-bold relative z-10">
                <span>Laidlaw Foundation</span>
@@ -224,7 +224,7 @@ export default function MBAAdmissionsPage() {
                  { step: "05", label: "Application" }
                ].map((item, i) => (
                  <div key={i} className="group flex flex-col items-center relative">
-                    <div className="w-16 h-16 rounded-full bg-card border-2 border-border flex items-center justify-center mb-6 group-hover:border-primary group-hover:text-primary transition-all shadow-xl">
+                    <div className="w-16 h-16 rounded-full bg-card border-2 border-border flex items-center justify-center mb-6 group-hover:border-primary group-hover:text-brand transition-all shadow-xl">
                        <span className="text-xl font-bold italic">{item.step}</span>
                     </div>
                     <p className="text-sm font-bold max-w-[120px]">{item.label}</p>
@@ -239,7 +239,7 @@ export default function MBAAdmissionsPage() {
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16 space-y-4">
-             <h2 className="text-4xl md:text-5xl font-bold">MBA admissions <br/><span className="text-primary">FAQ</span></h2>
+             <h2 className="text-4xl md:text-5xl font-bold">MBA admissions <br/><span className="text-brand">FAQ</span></h2>
           </div>
 
           <FaqAccordion faqs={faqs} />

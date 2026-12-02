@@ -44,7 +44,7 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
       toast.success(`Two-Factor Authentication ${enabled === "1" ? "enabled" : "disabled"}`);
       refreshSettings();
     } catch {
-      toast.error("Failed to update 2FA setting");
+      toast.error("Couldn't update the sign-in code setting");
     } finally {
       setSaving(false);
     }
@@ -72,7 +72,7 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
       {/* 2FA Card */}
       <div className="space-y-6 bg-muted/5 p-6 md:p-8 rounded-3xl border border-primary/5">
         <div className="flex items-center justify-between border-b pb-4 mb-4">
-          <h4 className="text-sm font-bold text-primary flex items-center gap-2">
+          <h4 className="text-sm font-bold text-brand flex items-center gap-2">
             <Smartphone size={16} /> Two-Factor Authentication
           </h4>
           <span className={`text-[10px] font-black uppercase px-3 py-1 rounded-full ${localSettings["admin_2fa_enabled"] === "1" ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600"}`}>
@@ -82,8 +82,8 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
 
         <div className="flex items-center justify-between p-4 bg-background border border-primary/5 rounded-2xl">
           <div>
-            <p className="text-xs font-bold text-foreground">Verify Login Sessions</p>
-            <p className="text-[10px] text-muted-foreground italic">Require 6-digit email confirmation code.</p>
+            <p className="text-xs font-bold text-foreground">Email me a sign-in code</p>
+            <p className="text-[10px] text-muted-foreground italic">Each time you sign in, we email you a 6-digit code to confirm it&apos;s you.</p>
           </div>
           <input
             type="checkbox"
@@ -96,8 +96,8 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
         {localSettings["admin_2fa_enabled"] === "1" && (
           <div className="space-y-4 animate-fade-in">
             <div className="p-4 bg-emerald-500/5 rounded-2xl border border-emerald-500/10 space-y-3">
-              <p className="text-xs font-bold text-emerald-600 flex items-center gap-1.5"><ShieldCheck size={14} /> Active Security Recovery Codes</p>
-              <p className="text-[10px] text-muted-foreground">Keep these backup codes printed or saved in a secure locker:</p>
+              <p className="text-xs font-bold text-emerald-600 flex items-center gap-1.5"><ShieldCheck size={14} /> Backup codes</p>
+              <p className="text-[10px] text-muted-foreground">Use one of these if the email code doesn&apos;t arrive. Keep them somewhere safe:</p>
               <div className="grid grid-cols-2 gap-2 pt-2">
                 {backupCodes.map((code, i) => (
                   <code key={i} className="text-xs font-mono font-black text-center bg-background border border-emerald-500/10 p-2 rounded-xl text-foreground/80">{code}</code>
@@ -113,7 +113,7 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
 
       {/* Active Sessions Panel */}
       <div className="space-y-4 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-primary flex items-center gap-2 border-b pb-2 mb-4">
+        <h4 className="text-sm font-bold text-brand flex items-center gap-2 border-b pb-2 mb-4">
           <UserCheck size={16} /> Current Active Sessions
         </h4>
         <div className="space-y-3">

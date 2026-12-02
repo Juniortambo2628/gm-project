@@ -107,18 +107,18 @@ HTML,
             ],
             [
                 'key' => 'two_factor',
-                'name' => '2FA Secure Login Code',
-                'subject' => 'Your Two-Factor Authentication (2FA) Code',
+                'name' => 'Admin Sign-in Code',
+                'subject' => 'Your sign-in code',
                 'description' => 'Sent to admins during two-factor authentication.',
                 'from_address' => $securityEmail,
                 'from_name' => 'GM-Coaching Security',
                 'variables' => ['{name}', '{code}'],
                 'body' => <<<'HTML'
-<h2>Secure Verification Code</h2>
+<h2>Your sign-in code</h2>
 <p>Hello {name},</p>
-<p>Your administration portal requires multi-factor authentication. Please use the following one-time security verification code to authorize your login:</p>
+<p>Use this code to finish signing in to your website admin:</p>
 <div class="otp-box">{code}</div>
-<p>This code will expire in 10 minutes. If you did not attempt to sign in, please update your account credentials immediately.</p>
+<p>The code expires in 10 minutes. If you didn't try to sign in, please change your password straight away.</p>
 HTML,
             ],
             [

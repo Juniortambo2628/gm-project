@@ -35,27 +35,23 @@ export function ConfirmDeleteDialog({
   };
 
   return (
-    <Dialog isOpen={isOpen} onClose={onClose} title={title} maxWidth="md">
-      <div className="space-y-6 py-4">
-        <div className="flex items-start gap-4">
-          <div className="p-3 bg-destructive/10 text-destructive rounded-2xl">
-            <AlertTriangle size={24} />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-muted-foreground leading-relaxed">
-              {description}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex justify-end gap-3 pt-4 border-t">
-          <Button variant="ghost" onClick={onClose} className="rounded-xl px-6 h-11 font-bold">
+    <Dialog
+      isOpen={isOpen}
+      onClose={onClose}
+      title={title}
+      description={description}
+      icon={AlertTriangle}
+      tone="destructive"
+      maxWidth="md"
+      footer={
+        <>
+          <Button variant="outline" onClick={onClose} disabled={isDeleting} className="rounded-xl px-6 h-11 font-bold" data-autofocus>
             Cancel
           </Button>
           <Button
             onClick={handleConfirm}
             disabled={isDeleting}
-            className="rounded-xl px-6 h-11 font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            className="rounded-xl px-6 h-11 font-bold bg-destructive text-white hover:bg-destructive/90"
           >
             {isDeleting ? (
               <><Loader2 className="animate-spin mr-2" size={16} /> Deleting...</>
@@ -63,8 +59,8 @@ export function ConfirmDeleteDialog({
               confirmText
             )}
           </Button>
-        </div>
-      </div>
-    </Dialog>
+        </>
+      }
+    />
   );
 }

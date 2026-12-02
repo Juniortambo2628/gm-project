@@ -40,7 +40,7 @@ export function PasswordChangeForm() {
 
   return (
     <div className="space-y-6 bg-muted/5 p-6 md:p-8 rounded-3xl border border-primary/5">
-      <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2">
+      <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2">
         <KeyRound size={16} /> Administrative Password
       </h4>
       <form onSubmit={handleSubmit} className="space-y-4">

@@ -62,7 +62,7 @@ export default function AdminAppointmentsPage() {
                 <div>
                   <h2 className="font-bold">{appointment.client_name}</h2>
                   <p className="text-sm text-muted-foreground">{appointment.client_email} · {appointment.service?.name ?? "Appointment"}</p>
-                  <Link href={`/admin/clients/appointment/${appointment.id}`} className="mt-1 inline-flex text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
+                  <Link href={`/admin/clients/appointment/${appointment.id}`} className="mt-1 inline-flex text-xs font-semibold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
                 </div>
                 <div className="text-right text-sm"><p>{new Date(appointment.scheduled_at).toLocaleString()}</p><p className="capitalize text-muted-foreground">Appointment: {appointment.status}</p><p className="capitalize text-muted-foreground">Payment: {appointment.transaction?.status ?? "Unknown"}</p></div>
               </div>
@@ -70,7 +70,7 @@ export default function AdminAppointmentsPage() {
                 <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Client documents ({appointment.documents?.length ?? 0})</p>
                 {appointment.documents?.length ? <ul className="space-y-2">{appointment.documents.map((document) => (
                   <li key={document.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/40 px-3 py-2">
-                    <span className="min-w-0"><span className="flex items-center gap-2 truncate text-sm"><FileText size={16} className="shrink-0 text-primary" />{document.name}</span><span className="text-xs text-muted-foreground">{(document.size_bytes / 1024 / 1024).toFixed(1)} MB · {new Date(document.created_at).toLocaleDateString()}</span></span>
+                    <span className="min-w-0"><span className="flex items-center gap-2 truncate text-sm"><FileText size={16} className="shrink-0 text-brand" />{document.name}</span><span className="text-xs text-muted-foreground">{(document.size_bytes / 1024 / 1024).toFixed(1)} MB · {new Date(document.created_at).toLocaleDateString()}</span></span>
                     <div className="flex gap-2"><Button size="sm" variant="outline" disabled={downloading === document.id} onClick={() => download(document)}>{downloading === document.id ? <Loader2 className="animate-spin" /> : <Download />} Download</Button><Button size="sm" variant="ghost" aria-label={`Delete ${document.name}`} onClick={() => setDeleteTarget(document)}><Trash2 /></Button></div>
                   </li>
                 ))}</ul> : <p className="text-sm text-muted-foreground">No documents uploaded yet.</p>}

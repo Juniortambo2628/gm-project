@@ -79,7 +79,7 @@ export default function BlogListingPage() {
                  <div className="p-8 md:p-10 flex-1 flex flex-col">
                     <div className="flex items-center gap-6 text-[10px] font-bold text-muted-foreground mb-4 opacity-70">
                        <div className="flex items-center gap-2">
-                          <Calendar size={12} className="text-primary" />
+                          <Calendar size={12} className="text-brand" />
                           {post.published_at ? new Date(post.published_at).toLocaleDateString() : post.created_at ? new Date(post.created_at).toLocaleDateString() : 'Draft'}
                        </div>
                        {external ? (
@@ -87,18 +87,18 @@ export default function BlogListingPage() {
                             {post.source_logo_path ? (
                               <Image src={post.source_logo_path} alt="" width={16} height={16} unoptimized className="rounded-sm object-contain" />
                             ) : (
-                              <ArrowUpRight size={12} className="text-primary" />
+                              <ArrowUpRight size={12} className="text-brand" />
                             )}
                             {source}
                          </div>
                        ) : (
                          <div className="flex items-center gap-2">
-                            <User size={12} className="text-primary" />
+                            <User size={12} className="text-brand" />
                             Gathoni Mwai
                          </div>
                        )}
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-primary transition-colors leading-tight">
+                    <h3 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-brand transition-colors leading-tight">
                        {post.title}
                     </h3>
                     <p className="text-lg text-muted-foreground font-medium leading-relaxed mb-6 line-clamp-3">
@@ -107,13 +107,13 @@ export default function BlogListingPage() {
                     <div className="mt-auto pt-6 border-t border-border">
                        {external ? (
                          <a href={post.external_url!} target="_blank" rel="noopener noreferrer">
-                            <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-primary font-bold text-[11px] flex items-center gap-3">
+                            <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-brand font-bold text-[11px] flex items-center gap-3">
                                Read on {source} <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                             </Button>
                          </a>
                        ) : (
                          <Link href={`/blog/${post.slug}`}>
-                            <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-primary font-bold text-[11px] flex items-center gap-3">
+                            <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-brand font-bold text-[11px] flex items-center gap-3">
                                Read full article <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform" />
                             </Button>
                          </Link>
@@ -126,7 +126,7 @@ export default function BlogListingPage() {
           ) : (
             <div className="col-span-full py-32 text-center">
                <div className="w-24 h-24 bg-primary/10 rounded-[32px] flex items-center justify-center mx-auto mb-8 opacity-40">
-                  <BookOpen size={48} className="text-primary" />
+                  <BookOpen size={48} className="text-brand" />
                </div>
                <h3 className="text-3xl font-bold text-muted-foreground/60">Coming soon</h3>
                <p className="text-xl text-muted-foreground/40 font-medium max-w-sm mx-auto mt-4 leading-relaxed">
@@ -134,7 +134,7 @@ export default function BlogListingPage() {
                </p>
                <div className="mt-12">
                   <Link href="/contact">
-                     <Button variant="outline" className="h-14 px-10 rounded-full font-bold text-xs border-primary/20 text-primary hover:bg-primary/5">
+                     <Button variant="outline" className="h-14 px-10 rounded-full font-bold text-xs border-primary/20 text-brand hover:bg-primary/5">
                         Notify me
                      </Button>
                   </Link>

@@ -36,7 +36,7 @@ export default function BookingsPage() {
         {data.length > 0 ? data.map((item) => (
           <Card key={item.id} className="rounded-2xl border shadow-sm hover:border-primary/20 transition-all overflow-hidden bg-card">
             <div className="p-6 flex flex-col md:flex-row items-center gap-8">
-               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-brand shrink-0">
                   <CreditCard size={20} />
                </div>
                
@@ -57,7 +57,7 @@ export default function BookingsPage() {
                   </div>
                   <p className="text-xs text-muted-foreground font-medium truncate">{item.email}</p>
                   <p className="mt-1 text-xs text-muted-foreground">Appointment: <span className="capitalize">{item.appointment?.status ?? "Not scheduled"}</span> · Confirmation: {item.email_sent_at ? "sent" : "pending"}</p>
-                  <Link href={`/admin/clients/payment/${item.id}`} className="mt-2 inline-flex text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
+                  <Link href={`/admin/clients/payment/${item.id}`} className="mt-2 inline-flex text-xs font-semibold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
                </div>
 
                <div className="flex-1">
@@ -67,7 +67,7 @@ export default function BookingsPage() {
 
                <div className="flex-1">
                   <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Amount</p>
-                   <p className="text-lg font-black text-primary">{formatCurrency(item.amount, item.currency)}</p>
+                   <p className="text-lg font-black text-brand">{formatCurrency(item.amount, item.currency)}</p>
                </div>
 
                <div className="flex-1">
@@ -75,7 +75,7 @@ export default function BookingsPage() {
                   <p className="text-sm font-medium text-muted-foreground">{new Date(item.created_at).toLocaleDateString()}</p>
                </div>
 
-               <div className="flex items-center gap-2 text-primary font-bold text-[11px] underline underline-offset-4 cursor-pointer hover:opacity-70">
+               <div className="flex items-center gap-2 text-brand font-bold text-[11px] underline underline-offset-4 cursor-pointer hover:opacity-70">
                   <ExternalLink size={14} /> Stripe: {(item.stripe_payment_intent_id || item.stripe_checkout_session_id || '').substring(0, 16)}...
                </div>
             </div>

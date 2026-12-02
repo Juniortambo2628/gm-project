@@ -52,7 +52,7 @@ export default function UserDashboardPage() {
           <Card className="rounded-3xl border shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Package size={18} className="text-primary" /> Total bookings
+                <Package size={18} className="text-brand" /> Total bookings
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -62,12 +62,12 @@ export default function UserDashboardPage() {
           <Card className="rounded-3xl border shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
-                <User size={18} className="text-primary" /> Account
+                <User size={18} className="text-brand" /> Account
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground truncate">{user?.email}</p>
-              <Link href="/user/profile" className="inline-flex items-center text-sm font-medium text-primary hover:underline">
+              <Link href="/user/profile" className="inline-flex items-center text-sm font-medium text-brand hover:underline">
                 Edit profile <ArrowRight size={14} className="ml-1" />
               </Link>
             </CardContent>
@@ -82,7 +82,7 @@ export default function UserDashboardPage() {
           <CardContent>
             {loading ? (
               <div className="flex justify-center py-12">
-                <Loader2 className="w-10 h-10 text-primary animate-spin" />
+                <Loader2 className="w-10 h-10 text-brand animate-spin" />
               </div>
             ) : bookings.length === 0 ? (
               <div className="text-center py-12">
@@ -104,7 +104,7 @@ export default function UserDashboardPage() {
                           ? 'bg-green-100 text-green-700'
                           : booking.status === 'pending'
                           ? 'bg-yellow-100 text-yellow-700'
-                          : 'bg-gray-100 text-gray-700'
+                          : 'bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300'
                       }`}>
                         {booking.status}
                       </span>

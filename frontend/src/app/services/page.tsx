@@ -29,12 +29,12 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
           <Link href="/services/mba-admissions" className="group">
             <div className="h-full p-10 md:p-14 bg-card border-2 border-border rounded-3xl hover:border-primary/30 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
-              <IconBlock icon={GraduationCap} className="mb-6 w-16 h-16 text-primary bg-primary/10" />
+              <IconBlock icon={GraduationCap} className="mb-6 w-16 h-16 text-brand bg-primary/10" />
               <h2 className="text-3xl font-bold mb-4">MBA Admissions</h2>
               <p className="text-lg text-muted-foreground font-medium leading-relaxed mb-8">
                 UK MBA admissions coaching for African applicants. Profile evaluation, narrative development, essay strategy, and scholarship positioning.
               </p>
-              <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-primary font-bold text-[11px]">
+              <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-brand font-bold text-[11px]">
                 Explore MBA admissions <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
               </Button>
             </div>
@@ -42,12 +42,12 @@ export default function ServicesPage() {
 
           <Link href="/services/consulting-interviews" className="group">
             <div className="h-full p-10 md:p-14 bg-card border-2 border-border rounded-3xl hover:border-primary/30 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
-              <IconBlock icon={Briefcase} className="mb-6 w-16 h-16 text-primary bg-primary/10" />
+              <IconBlock icon={Briefcase} className="mb-6 w-16 h-16 text-brand bg-primary/10" />
               <h2 className="text-3xl font-bold mb-4">Consulting Interviews</h2>
               <p className="text-lg text-muted-foreground font-medium leading-relaxed mb-8">
                 Case interview and fit preparation for MBB and top-tier consulting firms across Africa and globally.
               </p>
-              <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-primary font-bold text-[11px]">
+              <Button variant="ghost" className="p-0 h-auto hover:bg-transparent text-brand font-bold text-[11px]">
                 Explore consulting prep <ArrowRight size={14} className="ml-2 group-hover:translate-x-2 transition-transform" />
               </Button>
             </div>

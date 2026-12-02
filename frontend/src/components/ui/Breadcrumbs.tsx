@@ -21,23 +21,23 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
     >
       <Link 
         href="/" 
-        className="text-muted-foreground/60 hover:text-primary transition-colors flex items-center"
+        className="text-foreground/70 hover:text-brand transition-colors flex items-center"
       >
         <Home size={14} />
       </Link>
       
       {items.map((item, i) => (
         <React.Fragment key={i}>
-          <ChevronRight size={12} className="text-muted-foreground/30 shrink-0" />
+          <ChevronRight size={12} className="text-foreground/40 shrink-0" />
           {item.path ? (
             <Link 
               href={item.path} 
-              className="text-muted-foreground/60 hover:text-primary transition-colors"
+              className="text-foreground/70 hover:text-brand transition-colors"
             >
               {item.label}
             </Link>
           ) : (
-            <span className="text-primary font-bold">
+            <span aria-current="page" className="text-brand font-bold">
               {item.label}
             </span>
           )}

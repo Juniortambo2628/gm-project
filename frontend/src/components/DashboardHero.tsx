@@ -27,7 +27,7 @@ export default function DashboardHero({ title, description, action }: DashboardH
       <div className="bg-muted/40 shadow-sm border border-muted/20 p-8 rounded-2xl w-full">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground mb-8 bg-background/50 border w-fit px-3 py-1.5 rounded-lg shadow-sm">
-          <Link href="/" className="hover:text-primary transition-colors">
+          <Link href="/" className="hover:text-brand transition-colors">
             <Home size={12} />
           </Link>
           {breadcrumbs.map((crumb, index) => (
@@ -36,7 +36,7 @@ export default function DashboardHero({ title, description, action }: DashboardH
               <Link 
                 href={crumb.path} 
                 className={cn(
-                  "hover:text-primary transition-colors",
+                  "hover:text-brand transition-colors",
                   index === breadcrumbs.length - 1 ? "text-foreground" : "text-muted-foreground"
                 )}
               >

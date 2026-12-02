@@ -80,8 +80,8 @@ export default function ContentManagementPage() {
     <AdminListPage title="Social Proof & FAQs" description="Manage your customer reviews and frequently asked questions.">
       <Tabs defaultValue="testimonials" className="w-full">
          <TabsList className="bg-muted/50 p-1 rounded-2xl mb-10 inline-flex">
-            <TabsTrigger value="testimonials" className="rounded-xl px-8 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm">Testimonials</TabsTrigger>
-            <TabsTrigger value="faqs" className="rounded-xl px-8 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm">FAQ Database</TabsTrigger>
+            <TabsTrigger value="testimonials" className="rounded-xl px-8 py-3 data-[state=active]:bg-card data-[state=active]:shadow-sm">Testimonials</TabsTrigger>
+            <TabsTrigger value="faqs" className="rounded-xl px-8 py-3 data-[state=active]:bg-card data-[state=active]:shadow-sm">FAQ Database</TabsTrigger>
          </TabsList>
 
          <TabsContent value="testimonials" className="space-y-8 animate-slide-up">
@@ -97,7 +97,7 @@ export default function ContentManagementPage() {
 
             <div className="grid grid-cols-1 gap-6">
                {localTestimonials.map((t, i) => (
-                  <Card key={t.id || `t-${i}`} className="rounded-3xl border hover:border-primary/20 transition-all overflow-hidden bg-white shadow-sm group">
+                  <Card key={t.id || `t-${i}`} className="rounded-3xl border hover:border-primary/20 transition-all overflow-hidden bg-card shadow-sm group">
                      <div className="p-8 flex flex-col md:flex-row gap-10">
                         <div className="flex-1 space-y-6">
                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -160,7 +160,7 @@ export default function ContentManagementPage() {
 
             <div className="grid grid-cols-1 gap-6">
                {localFaqs.map((faq, i) => (
-                  <Card key={faq.id || `faq-${i}`} className="rounded-3xl border hover:border-primary/20 transition-all overflow-hidden bg-white shadow-sm">
+                  <Card key={faq.id || `faq-${i}`} className="rounded-3xl border hover:border-primary/20 transition-all overflow-hidden bg-card shadow-sm">
                      <div className="p-8 flex flex-col md:flex-row gap-10">
                         <div className="flex-1 space-y-6">
                            <Input 
