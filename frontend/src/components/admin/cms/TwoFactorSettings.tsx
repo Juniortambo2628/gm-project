@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Smartphone, RefreshCcw, UserCheck } from "lucide-react";
+import { ShieldCheck, Smartphone, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
@@ -109,32 +109,6 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
             </div>
           </div>
         )}
-      </div>
-
-      {/* Active Sessions Panel */}
-      <div className="space-y-4 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-brand flex items-center gap-2 border-b pb-2 mb-4">
-          <UserCheck size={16} /> Current Active Sessions
-        </h4>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between bg-background border border-primary/5 p-3 rounded-2xl">
-            <div>
-              <p className="text-xs font-bold text-foreground">Chrome on Windows 11</p>
-              <p className="text-[9px] text-emerald-600 font-bold uppercase tracking-wider">Active session (You)</p>
-            </div>
-            <span className="text-[10px] font-mono text-muted-foreground">Nairobi, Kenya</span>
-          </div>
-          <div className="flex items-center justify-between bg-background border border-primary/5 p-3 rounded-2xl opacity-60">
-            <div>
-              <p className="text-xs font-bold text-foreground">Safari on iPhone 15</p>
-              <p className="text-[9px] text-muted-foreground font-semibold">Logged in 2 hours ago</p>
-            </div>
-            <span className="text-[10px] font-mono text-muted-foreground">Oxford, UK</span>
-          </div>
-        </div>
-        <Button type="button" variant="ghost" onClick={() => toast.success("All other active sessions revoked successfully")} className="w-full text-destructive hover:text-destructive hover:bg-destructive/10 font-bold text-xs h-10 rounded-xl">
-          Terminate Other Sessions
-        </Button>
       </div>
     </div>
   );

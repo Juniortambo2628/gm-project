@@ -1,93 +1,87 @@
 import { notFound } from "next/navigation";
-import { ArrowLeft, Scale, ShieldAlert, FileText, Cookie, type LucideIcon } from "lucide-react";
+import { ArrowLeft, AlertTriangle } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
+import { legalDocuments } from "./content";
 
-const legalConfig: Record<string, { title: string; description: string; icon: LucideIcon; status: string; features: string[] }> = {
-  "privacy": {
-    title: "Privacy policy",
-    description: "How we collect, use and protect your personal information.",
-    icon: ShieldAlert,
-    status: "Coming soon",
-    features: ["What we collect", "How we use it", "Your rights"]
-  },
-  "terms": {
-    title: "Terms of service",
-    description: "The terms that apply when you use this website and book coaching sessions.",
-    icon: FileText,
-    status: "Coming soon",
-    features: ["Booking and payment", "Cancelling and rescheduling", "Using this website"]
-  },
-  "legal": {
-    title: "Legal information",
-    description: "Legal information about Gathoni Mwai Coaching.",
-    icon: Scale,
-    status: "Coming soon",
-    features: ["Business details", "How to contact us", "Raising a concern"]
-  },
-  "cookies": {
-    title: "Cookie policy",
-    description: "What cookies this site uses and how you can control them.",
-    icon: Cookie,
-    status: "Coming soon",
-    features: ["Essential cookies", "Analytics cookies", "Your choices"]
-  }
-};
+type Params = { params: Promise<{ slug: string }> };
 
-export default async function DynamicLegalPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const config = legalConfig[slug];
+  const doc = legalDocuments[slug];
+  return doc
+    ? { title: `${doc.title} | Gathoni Mwai`, description: doc.description }
+    : { title: "Page not found" };
+}
 
-  if (!config) {
+export default async function LegalPage({ params }: Params) {
+  const { slug } = await params;
+  const doc = legalDocuments[slug];
+
+  if (!doc) {
     notFound();
   }
 
-  const { title, description, icon: Icon, status, features } = config;
+  const { title, description, icon: Icon, draft, lastUpdated, sections } = doc;
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden flex flex-col pt-32 pb-20">
-      <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-slate-500/10 blur-[150px] rounded-full pointer-events-none" />
-      
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10 w-full mt-10">
+    <div className="min-h-screen bg-background pt-32 pb-24">
+      <div className="max-w-3xl mx-auto px-6">
         <Link href="/">
-             <Button variant="ghost" className="mb-12 h-10 px-0 hover:bg-transparent text-brand text-[13px] font-bold flex items-center gap-2">
-                <ArrowLeft size={16} /> Return to home
-             </Button>
+          <Button variant="ghost" className="mb-10 h-10 px-0 hover:bg-transparent text-brand text-[13px] font-bold flex items-center gap-2">
+            <ArrowLeft size={16} /> Back to home
+          </Button>
         </Link>
-        <div className="animate-fade-in flex flex-col items-start">
-            <div className="h-16 w-16 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[20px] flex items-center justify-center mb-8 shadow-sm">
-                <Icon size={28} className="text-slate-700 dark:text-slate-300" />
-            </div>
-            <div className="flex items-center gap-3 mb-6">
-                <div className="w-2 h-2 rounded-full bg-slate-400"></div>
-                <span className="text-[13px] font-bold text-muted-foreground">{status}</span>
-            </div>
-            <h1 className="text-4xl lg:text-5xl text-slate-900 dark:text-white mb-6 leading-tight font-bold">
-                {title}
-            </h1>
-            <p className="text-lg font-medium text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-12">
-                {description}
+
+        <header className="mb-10">
+          <div className="h-14 w-14 rounded-2xl bg-primary/10 text-brand flex items-center justify-center mb-6">
+            <Icon size={26} aria-hidden="true" />
+          </div>
+          <h1 className="text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-4">{title}</h1>
+          <p className="text-lg text-muted-foreground leading-relaxed mb-4">{description}</p>
+          <p className="text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
+        </header>
+
+        {draft && (
+          <div role="note" className="mb-10 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-foreground">
+            <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <p className="leading-relaxed">
+              <strong>Draft.</strong> This document is still being finalised. Highlighted items are being confirmed,
+              and the text has not yet been reviewed by a lawyer.
             </p>
+          </div>
+        )}
 
-            <div className="w-full h-px bg-slate-200 dark:bg-slate-800 mb-12"></div>
+        <nav aria-label="On this page" className="mb-12 rounded-2xl border border-border bg-muted/30 p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">On this page</p>
+          <ol className="grid gap-1.5 sm:grid-cols-2 text-sm">
+            {sections.map((section, i) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`} className="text-foreground/80 hover:text-brand transition-colors">
+                  {i + 1}. {section.heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-            <div className="flex flex-wrap gap-4 mb-16">
-                {features.map((feature, i) => (
-                    <span key={i} className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-2.5 rounded-full text-[13px] font-bold text-slate-700 dark:text-slate-300">
-                        {feature}
-                    </span>
-                ))}
-            </div>
-
-            <div className="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 text-sm leading-loose">
-               <p className="mb-6 font-bold">
-                  We&apos;re finishing the full {title.toLowerCase()} and will publish it here soon.
-               </p>
-               <p className="mb-6 font-bold">
-                  If you have a question about it in the meantime, please get in touch through the contact page and we&apos;ll reply within 24 hours.
-               </p>
-            </div>
+        <div className="space-y-12">
+          {sections.map((section, i) => (
+            <section key={section.id} id={section.id} className="scroll-mt-32">
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                {i + 1}. {section.heading}
+              </h2>
+              <div className="space-y-4 text-base leading-relaxed text-foreground/80 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_strong]:text-foreground">
+                {section.body}
+              </div>
+            </section>
+          ))}
         </div>
+
+        <p className="mt-16 pt-8 border-t border-border text-sm text-muted-foreground">
+          Questions about this page? <Link href="/contact" className="font-semibold text-brand underline underline-offset-4 hover:no-underline">Contact us</Link>.
+        </p>
       </div>
     </div>
   );
