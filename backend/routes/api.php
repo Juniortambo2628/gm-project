@@ -141,6 +141,7 @@ Route::middleware('auth:sanctum')->group(function () {
         // Blog Management
         Route::get('/cms/blog', [BlogController::class, 'index']);
         Route::post('/cms/blog', [BlogController::class, 'store']);
+        Route::post('/cms/blog/link-preview', [BlogController::class, 'linkPreview'])->middleware('throttle:30,1');
         Route::get('/cms/blog/{id}', [BlogController::class, 'show']);
         Route::put('/cms/blog/{id}', [BlogController::class, 'update']);
         Route::delete('/cms/blog/{id}', [BlogController::class, 'destroy']);
