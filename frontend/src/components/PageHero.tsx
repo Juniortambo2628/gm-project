@@ -103,13 +103,13 @@ export function PageHero({
         <div className="max-w-4xl space-y-8 animate-slide-up">
           {/* 1. Badge (Pill-shaped, no icons) */}
           {badge && (
-            <Badge variant="default" className="bg-primary/20 backdrop-blur-md border-primary/30 text-primary-foreground dark:text-primary px-6 py-2">
+            <Badge variant="default" className="bg-background/75 backdrop-blur-md border-brand/40 text-brand shadow-sm px-6 py-2">
               {badge}
             </Badge>
           )}
 
           {/* 2. Breadcrumbs */}
-          <Breadcrumbs items={breadcrumbs} className="opacity-80" />
+          <Breadcrumbs items={breadcrumbs} />
 
           {/* 3. Heading */}
           <h1 className="text-5xl md:text-7xl font-bold text-foreground leading-[1.05] tracking-tight">
@@ -121,7 +121,7 @@ export function PageHero({
           </h1>
 
           {/* 4. Subtitle/Description */}
-          <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium max-w-2xl border-l-4 border-primary/30 pl-8 py-2 italic animate-fade-in transition-all">
+          <p className="text-xl md:text-2xl text-foreground/80 leading-relaxed font-medium max-w-2xl border-l-4 border-brand/40 pl-8 py-2 italic animate-fade-in transition-all">
             {subtitle}
           </p>
         </div>

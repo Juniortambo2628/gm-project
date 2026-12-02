@@ -62,7 +62,8 @@ export function SiteHeader() {
           "fixed top-0 left-0 right-0 z-[100] transition-all duration-500",
           isScrolled 
             ? "py-3 bg-white/70 dark:bg-card/70 backdrop-blur-3xl border-b border-border/50 shadow-2xl" 
-            : "py-6 bg-transparent border-b border-transparent"
+            // Over the hero: a theme-coloured scrim keeps links readable on any photo.
+            : "py-6 bg-gradient-to-b from-background/90 via-background/60 to-transparent bg-no-repeat border-b border-transparent"
         )}
       >
         <div className="max-w-7xl mx-auto px-6">
@@ -93,13 +94,13 @@ export function SiteHeader() {
                   key={link.path} 
                   href={link.path} 
                   className={cn(
-                    "text-[13px] font-bold transition-all hover:text-primary relative group/link",
-                    pathname === link.path ? "text-primary" : (isScrolled ? "text-foreground/80" : "text-foreground")
+                    "text-[13px] font-bold transition-all hover:text-brand relative group/link",
+                    pathname === link.path ? "text-brand" : "text-foreground"
                   )}
                 >
                   {link.name}
                   <span className={cn(
-                    "absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover/link:w-full",
+                    "absolute -bottom-1 left-0 w-0 h-0.5 bg-brand transition-all duration-300 group-hover/link:w-full",
                     pathname === link.path && "w-full"
                   )} />
                 </Link>
@@ -162,7 +163,7 @@ export function SiteHeader() {
                 </div>
               ) : (
                 <Link href="/login" className="hidden lg:block animate-fade-in">
-                  <Button size="xl" variant="outline" className="h-11 px-6 font-bold text-[13px] border-primary/30 hover:border-primary text-primary bg-secondary/50 dark:bg-transparent transition-all">
+                  <Button size="xl" variant="outline" className="h-11 px-6 font-bold text-[13px] border-brand/40 hover:border-brand text-brand hover:text-brand bg-background/70 hover:bg-background/90 backdrop-blur-md transition-all">
                     Sign in
                   </Button>
                 </Link>
@@ -178,7 +179,7 @@ export function SiteHeader() {
               <button 
                 className={cn(
                   "xl:hidden p-2.5 rounded-xl transition-colors",
-                  isScrolled ? "bg-secondary text-foreground" : "bg-white/10 backdrop-blur-md text-foreground"
+                  isScrolled ? "bg-secondary text-foreground" : "bg-background/70 backdrop-blur-md text-foreground border border-border"
                 )}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >

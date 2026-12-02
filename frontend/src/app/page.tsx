@@ -140,12 +140,12 @@ export default function Home() {
                     <h1 className="relative z-10 text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-[1.2] transition-all duration-500">
                       {getSetting('hero_headline', '') ? (
                         String(getSetting('hero_headline', '')).split('. ').map((part: string, i: number) => (
-                          <span key={i} className="block last:text-white/60">{part}{i === 0 ? '.' : ''}</span>
+                          <span key={i} className="block last:text-white/85">{part}{i === 0 ? '.' : ''}</span>
                         ))
                       ) : (
                         <>
                           <span className="block">Get into Oxford, LBS, or Cambridge.</span>
-                          <span className="block text-white/60">Land your consulting offer.</span>
+                          <span className="block text-white/85">Land your consulting offer.</span>
                         </>
                       )}
                     </h1>
