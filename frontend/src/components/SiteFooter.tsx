@@ -49,7 +49,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-[13px] font-bold text-primary mb-8">Navigation</h4>
+            <h4 className="text-[13px] font-bold text-brand mb-8">Navigation</h4>
             <ul className="space-y-4">
               {[
                 { name: "MBA Admissions", path: "/services/mba-admissions" },
@@ -58,7 +58,7 @@ export function SiteFooter() {
                 { name: "African Advantage", path: "/africa" }
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.path} className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={link.path} className="text-sm font-bold text-muted-foreground hover:text-brand transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -67,7 +67,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-[13px] font-bold text-primary mb-8">Connect</h4>
+            <h4 className="text-[13px] font-bold text-brand mb-8">Connect</h4>
             <ul className="space-y-4">
               {[
                 { name: "Book a Session", path: "/book" },
@@ -76,7 +76,7 @@ export function SiteFooter() {
                 { name: "LinkedIn", path: "https://linkedin.com/in/gathonimwai" }
               ].map((link) => (
                 <li key={link.name}>
-                  <Link href={link.path} className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={link.path} className="text-sm font-bold text-muted-foreground hover:text-brand transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -88,14 +88,14 @@ export function SiteFooter() {
             <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
                <MessageSquare size={100} />
             </div>
-            <h4 className="text-[13px] font-bold text-primary mb-6">Direct inquiry</h4>
+            <h4 className="text-[13px] font-bold text-brand mb-6">Direct inquiry</h4>
             
             <div className="space-y-6 relative z-10">
                <div className="flex items-center gap-4">
                   <IconBlock icon={Zap} />
                   <div>
                     <p className="text-xs font-bold text-foreground leading-none mb-1">Response time</p>
-                    <p className="text-[13px] font-bold text-primary">Within 24 hours</p>
+                    <p className="text-[13px] font-bold text-brand">Within 24 hours</p>
                   </div>
                </div>
                
@@ -119,7 +119,7 @@ export function SiteFooter() {
            
            <div className="flex items-center gap-8">
               {["Privacy", "Terms", "Legal", "Cookies"].map((legal) => (
-                <Link key={legal} href={`/legal/${legal.toLowerCase()}`} className="text-[11px] font-bold text-muted-foreground hover:text-primary transition-colors">
+                <Link key={legal} href={`/legal/${legal.toLowerCase()}`} className="text-[11px] font-bold text-muted-foreground hover:text-brand transition-colors">
                   {legal}
                 </Link>
               ))}

@@ -104,9 +104,9 @@ export default function ConsultingPrepPage() {
                <div className="space-y-4">
                   <h2 className="text-4xl md:text-5xl font-bold leading-tight">
                     {getSetting('consulting_headline', '') ? (
-                      <>{String(getSetting('consulting_headline', '')).split(' ').slice(0, -1).join(' ')} <br/><span className="text-primary italic">{String(getSetting('consulting_headline', '')).split(' ').slice(-1)}</span></>
+                      <>{String(getSetting('consulting_headline', '')).split(' ').slice(0, -1).join(' ')} <br/><span className="text-brand italic">{String(getSetting('consulting_headline', '')).split(' ').slice(-1)}</span></>
                     ) : (
-                      <>Cracking the case is <br/><span className="text-primary italic">contextual.</span></>
+                      <>Cracking the case is <br/><span className="text-brand italic">contextual.</span></>
                     )}
                   </h2>
                   <p className="text-xl text-muted-foreground font-medium leading-relaxed">
@@ -143,7 +143,7 @@ export default function ConsultingPrepPage() {
                   ))}
                </div>
                
-                <div className="mt-12 p-6 bg-primary/5 rounded-3xl border border-primary/10 italic text-sm font-medium text-primary/70">
+                <div className="mt-12 p-6 bg-primary/5 rounded-3xl border border-primary/10 italic text-sm font-medium text-brand/70">
                   &ldquo;Special focus on MBB offices across Nairobi, Lagos, Johannesburg, and Casablanca.&rdquo;
                 </div>
             </div>
@@ -222,7 +222,7 @@ export default function ConsultingPrepPage() {
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16 space-y-4">
-             <h2 className="text-4xl md:text-5xl font-bold">Consulting <br/><span className="text-primary">FAQ</span></h2>
+             <h2 className="text-4xl md:text-5xl font-bold">Consulting <br/><span className="text-brand">FAQ</span></h2>
           </div>
 
           <FaqAccordion faqs={faqs} />
@@ -231,7 +231,7 @@ export default function ConsultingPrepPage() {
 
       {/* Final CTA */}
       <CTABanner
-        title={<>Land your <br/><span className="text-primary italic">consulting offer.</span></>}
+        title={<>Land your <br/><span className="text-brand italic">consulting offer.</span></>}
         description="Master the logic, the math, and the narrative. Start your preparation with a coach who knows the African market."
         buttonText="Book first mock case"
         buttonHref="/book"

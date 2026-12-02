@@ -80,7 +80,7 @@ export default function UserGuidePage() {
                 <a 
                   key={section.id}
                   href={`#${section.id}`}
-                  className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-card hover:shadow-sm text-muted-foreground hover:text-primary font-bold text-sm transition-all"
+                  className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-card hover:shadow-sm text-muted-foreground hover:text-brand font-bold text-sm transition-all"
                 >
                   <section.icon size={18} className="opacity-70" />
                   {section.title}
@@ -134,7 +134,7 @@ export default function UserGuidePage() {
             </div>
 
             <CTABanner
-              title={<>Ready to transform your <br/><span className="text-primary italic">career?</span></>}
+              title={<>Ready to transform your <br/><span className="text-brand italic">career?</span></>}
               description="Join over 5,000 professionals using our consultancy to build world-class portfolios."
               buttonText="Get started now"
               buttonHref="/book"

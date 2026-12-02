@@ -13,7 +13,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="w-10 h-10 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-slate-500 dark:text-slate-400 hover:text-[#1c5951] dark:hover:text-teal-400 transition-all active:scale-95 shadow-sm"
+      className="w-10 h-10 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-card text-muted-foreground dark:text-slate-400 hover:text-[#1c5951] dark:hover:text-teal-400 transition-all active:scale-95 shadow-sm"
       onClick={() => {
         const nextTheme = theme === "light" ? "dark" : "light";
         setTheme(nextTheme);

@@ -93,7 +93,7 @@ export default function UserProfilePage() {
           <Card className="rounded-3xl border shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <User size={20} className="text-primary" /> Account details
+                <User size={20} className="text-brand" /> Account details
               </CardTitle>
               <CardDescription>Update your name and email address.</CardDescription>
             </CardHeader>
@@ -143,7 +143,7 @@ export default function UserProfilePage() {
           <Card className="rounded-3xl border shadow-sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Lock size={20} className="text-primary" /> Security
+                <Lock size={20} className="text-brand" /> Security
               </CardTitle>
               <CardDescription>Change your account password.</CardDescription>
             </CardHeader>

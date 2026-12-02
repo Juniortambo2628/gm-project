@@ -101,14 +101,14 @@ export default function AppointmentDocumentUpload({
     <main className="min-h-screen bg-muted/20 px-5 py-16 flex items-center justify-center">
       <Card className="w-full max-w-xl rounded-3xl shadow-sm">
         <CardHeader className="text-center space-y-3">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary"><FileText size={26} /></div>
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-brand"><FileText size={26} /></div>
           <CardTitle className="text-2xl">Share documents for your appointment</CardTitle>
         <CardDescription>PDF, Word documents, and JPG or PNG images are accepted, up to 10 MB each. You can upload five at a time, up to ten files total.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={submit} className="space-y-5">
             <label htmlFor="appointment-documents" className="flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-border bg-muted/20 p-6 text-center hover:border-primary/50 focus-within:ring-2 focus-within:ring-ring">
-              <UploadCloud className="text-primary" size={28} />
+              <UploadCloud className="text-brand" size={28} />
               <span className="text-sm font-semibold">Choose documents from your device</span>
               <span className="text-xs text-muted-foreground">{checkingLink ? "Checking secure link…" : `${Math.max(0, limit - documents.length)} upload slot(s) remaining`}</span>
               <input id="appointment-documents" type="file" className="sr-only" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onChange={selectFiles} disabled={linkExpired || documents.length >= limit} aria-describedby="upload-limits" />
@@ -122,7 +122,7 @@ export default function AppointmentDocumentUpload({
               {loading ? <><Loader2 className="mr-2 animate-spin" />Uploading…</> : "Upload documents"}
             </Button>
             {documents.length > 0 && <div className="space-y-2 border-t pt-4"><p className="text-sm font-semibold">Received documents ({documents.length}/{limit})</p>{documents.map((document) => <p key={document.id} className="truncate text-xs text-muted-foreground">{document.name} · {(document.size_bytes / 1048576).toFixed(1)} MB</p>)}</div>}
-            {linkExpired && <p className="text-center text-sm text-muted-foreground">To request a fresh link, <Link href="/login?redirect=%2Fuser" className="font-semibold text-primary underline">sign in and open your booking details</Link>. If you don&apos;t have an account, contact us for help.</p>}
+            {linkExpired && <p className="text-center text-sm text-muted-foreground">To request a fresh link, <Link href="/login?redirect=%2Fuser" className="font-semibold text-brand underline">sign in and open your booking details</Link>. If you don&apos;t have an account, contact us for help.</p>}
           </form>
         </CardContent>
       </Card>

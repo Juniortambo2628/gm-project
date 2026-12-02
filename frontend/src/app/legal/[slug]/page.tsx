@@ -50,7 +50,7 @@ export default async function DynamicLegalPage({ params }: { params: Promise<{ s
       
       <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10 w-full mt-10">
         <Link href="/">
-             <Button variant="ghost" className="mb-12 h-10 px-0 hover:bg-transparent text-primary text-[13px] font-bold flex items-center gap-2">
+             <Button variant="ghost" className="mb-12 h-10 px-0 hover:bg-transparent text-brand text-[13px] font-bold flex items-center gap-2">
                 <ArrowLeft size={16} /> Return to home
              </Button>
         </Link>
@@ -60,7 +60,7 @@ export default async function DynamicLegalPage({ params }: { params: Promise<{ s
             </div>
             <div className="flex items-center gap-3 mb-6">
                 <div className="w-2 h-2 rounded-full bg-slate-400"></div>
-                <span className="text-[13px] font-bold text-slate-500 dark:text-slate-400">{status}</span>
+                <span className="text-[13px] font-bold text-muted-foreground">{status}</span>
             </div>
             <h1 className="text-4xl lg:text-5xl text-slate-900 dark:text-white mb-6 leading-tight font-bold">
                 {title}

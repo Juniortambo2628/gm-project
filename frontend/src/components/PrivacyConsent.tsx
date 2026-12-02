@@ -52,7 +52,7 @@ export function PrivacyConsent() {
         <div className="bg-card/95 backdrop-blur-2xl border border-border rounded-[40px] p-6 md:p-8 w-full max-w-5xl flex flex-col md:flex-row items-center gap-8 shadow-2xl pointer-events-auto ring-1 ring-slate-900/5 transition-colors duration-300">
           
           <div className="flex items-start gap-5">
-            <IconBlock icon={Shield} className="bg-primary/10 text-primary border-none p-4 w-14 h-14" />
+            <IconBlock icon={Shield} className="bg-primary/10 text-brand border-none p-4 w-14 h-14" />
             <div className="flex-1">
                <h3 className="text-xl text-foreground mb-1 italic">Privacy calibration</h3>
                <p className="text-muted-foreground text-xs md:text-sm leading-relaxed font-bold max-w-xl">
@@ -66,7 +66,7 @@ export function PrivacyConsent() {
             <Button 
               variant="ghost" 
               onClick={() => setIsCookieModalOpen(true)}
-              className="text-[13px] font-medium text-muted-foreground hover:text-primary transition-all px-4 h-14"
+              className="text-[13px] font-medium text-muted-foreground hover:text-brand transition-all px-4 h-14"
             >
               Preferences
             </Button>
@@ -102,13 +102,13 @@ export function PrivacyConsent() {
           <div className="space-y-4">
               {/* Essential */}
                <div className="p-6 bg-slate-50 dark:bg-slate-950 rounded-[32px] border border-slate-100 dark:border-slate-900 flex items-start gap-4 transition-all">
-                 <IconBlock icon={Lock} className="p-3 bg-white dark:bg-slate-900 text-primary border-none shadow-sm" />
+                 <IconBlock icon={Lock} className="p-3 bg-white dark:bg-slate-900 text-primary dark:text-brand border-none shadow-sm" />
                  <div className="flex-1">
                    <div className="flex items-center justify-between mb-1">
                      <h4 className="text-xs text-slate-900 dark:text-white font-bold">Essential nodes</h4>
-                     <span className="text-[13px] font-bold text-primary px-2 py-1 bg-primary/10 rounded-md">Required</span>
+                     <span className="text-[13px] font-bold text-brand px-2 py-1 bg-primary/10 rounded-md">Required</span>
                    </div>
-                   <p className="text-[13px] font-bold text-slate-400 dark:text-slate-500 leading-relaxed">
+                   <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
                      Critical for secure authentication, session persistence, and anti-fraud protocols. Cannot be deactivated.
                    </p>
                  </div>
@@ -127,7 +127,7 @@ export function PrivacyConsent() {
                        <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 ${preferences.analytic ? 'translate-x-7' : 'translate-x-1'}`} />
                      </button>
                    </div>
-                    <p className="text-[13px] font-bold text-slate-400 dark:text-slate-500 leading-relaxed">
+                    <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
                       Anonymized pattern detection to optimize site experience and coaching content relevance.
                     </p>
                  </div>
@@ -146,7 +146,7 @@ export function PrivacyConsent() {
                        <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 ${preferences.marketing ? 'translate-x-7' : 'translate-x-1'}`} />
                      </button>
                    </div>
-                   <p className="text-[13px] font-bold text-slate-400 dark:text-slate-500 leading-relaxed">
+                   <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
                      External attribution nodes to understand site traffic origin and campaign performance.
                    </p>
                  </div>
@@ -154,7 +154,7 @@ export function PrivacyConsent() {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2 text-primary text-[13px] font-medium">
+            <div className="flex items-center gap-2 text-brand text-[13px] font-medium">
               <CheckCircle2 size={16} />
               Verified Secure Node
             </div>
@@ -162,7 +162,7 @@ export function PrivacyConsent() {
                 <Link 
                   href="/legal/cookies" 
                   onClick={() => setIsCookieModalOpen(false)}
-                  className="hidden md:block text-[13px] font-medium text-slate-400 hover:text-primary underline transition-colors"
+                  className="hidden md:block text-[13px] font-medium text-muted-foreground hover:text-brand underline transition-colors"
                 >
                   Full Cookie Protocol
                 </Link>

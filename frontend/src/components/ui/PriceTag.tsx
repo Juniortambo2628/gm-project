@@ -44,7 +44,7 @@ export function PriceTag({
       )}
     >
       {discounted && (
-        <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
+        <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-brand text-[10px] font-bold uppercase tracking-wider">
           {offerLabel}
         </span>
       )}
@@ -55,7 +55,7 @@ export function PriceTag({
             {formatCurrency(Number(compareAt), currency)}
           </del>
         )}
-        <span className={cn("font-bold text-primary", priceClassName)}>
+        <span className={cn("font-bold text-brand", priceClassName)}>
           {discounted && <span className="sr-only">Offer price </span>}
           {formatCurrency(Number(amount), currency)}
         </span>

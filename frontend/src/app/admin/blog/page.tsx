@@ -224,7 +224,7 @@ export default function BlogManagementPage() {
                     role="tab"
                     aria-selected={(editingPost.type ?? 'original') === value}
                     onClick={() => setEditingPost({ ...editingPost, type: value })}
-                    className={`px-5 h-10 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${(editingPost.type ?? 'original') === value ? 'bg-card shadow text-primary' : 'text-muted-foreground'}`}
+                    className={`px-5 h-10 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${(editingPost.type ?? 'original') === value ? 'bg-card shadow text-brand' : 'text-muted-foreground'}`}
                   >
                     <Icon size={14} /> {label}
                   </button>
@@ -233,7 +233,7 @@ export default function BlogManagementPage() {
 
              {isShared && (
                 <div className="space-y-2">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Article link</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Article link</label>
                    <div className="flex flex-col sm:flex-row gap-3">
                       <Input
                         type="url"
@@ -257,7 +257,7 @@ export default function BlogManagementPage() {
              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-6">
                    <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Article Title</label>
+                      <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Article Title</label>
                       <Input 
                         value={editingPost?.title || ''}
                         onChange={(e) => setEditingPost({...editingPost, title: e.target.value})}
@@ -267,7 +267,7 @@ export default function BlogManagementPage() {
                    </div>
 
                    <div className="space-y-2">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">{isShared ? 'Short description' : 'Short Excerpt'}</label>
+                      <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">{isShared ? 'Short description' : 'Short Excerpt'}</label>
                       <Textarea 
                         rows={3}
                         value={editingPost?.excerpt || ''}
@@ -279,7 +279,7 @@ export default function BlogManagementPage() {
 
                    {isShared && (
                       <div className="space-y-2">
-                         <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Publisher</label>
+                         <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Publisher</label>
                          <div className="flex items-center gap-3">
                             {editingPost.source_logo_path ? (
                               <div className="relative w-12 h-12 shrink-0 rounded-xl overflow-hidden border bg-white">
@@ -303,7 +303,7 @@ export default function BlogManagementPage() {
 
                    <div className="flex gap-4">
                       <div className="flex-1 space-y-2">
-                         <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Status</label>
+                         <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Status</label>
                          <select 
                            value={editingPost?.status || 'draft'}
                             onChange={(e) => setEditingPost({...editingPost, status: e.target.value as 'draft' | 'published'})}
@@ -314,7 +314,7 @@ export default function BlogManagementPage() {
                          </select>
                       </div>
                       <div className="flex-1 space-y-2">
-                         <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Published Date</label>
+                         <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Published Date</label>
                          <Input 
                            type="date"
                            value={editingPost?.published_at?.split('T')[0] || ''}
@@ -326,7 +326,7 @@ export default function BlogManagementPage() {
                 </div>
 
                 <div className="space-y-6">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Featured Image</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Featured Image</label>
                    <FilePondUploader 
                       uploadKey="blog_image"
                       label="Upload post image"
@@ -347,7 +347,7 @@ export default function BlogManagementPage() {
 
              {!isShared && (
              <div className="space-y-2 pt-4 border-t">
-                <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Article Content</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Article Content</label>
                 <Textarea 
                   rows={15}
                   value={editingPost?.content || ''}

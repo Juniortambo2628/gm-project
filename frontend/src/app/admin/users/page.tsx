@@ -100,7 +100,7 @@ export default function UserManagementPage() {
                 <div className="flex items-center gap-4 flex-1 min-w-0">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 uppercase tracking-widest ${
                     item.role === "admin" 
-                      ? "bg-primary/10 text-primary border border-primary/20" 
+                      ? "bg-primary/10 text-brand border border-primary/20" 
                       : "bg-secondary text-muted-foreground border"
                   }`}>
                     {item.name.substring(0, 2)}
@@ -110,7 +110,7 @@ export default function UserManagementPage() {
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-bold truncate text-foreground leading-snug">{item.name}</p>
                       {item.id === currentUser?.id && (
-                        <span className="px-2 py-0.5 bg-primary/15 text-primary text-[9px] font-black rounded-full uppercase border border-primary/25">
+                        <span className="px-2 py-0.5 bg-primary/15 text-brand text-[9px] font-black rounded-full uppercase border border-primary/25">
                           You
                         </span>
                       )}
@@ -145,7 +145,7 @@ export default function UserManagementPage() {
                 {/* Actions block */}
                 <div className="flex items-center gap-3 w-full md:w-auto border-t md:border-t-0 pt-4 md:pt-0 justify-end shrink-0">
                   <a href={`mailto:${item.email}`} title="Email User">
-                    <Button variant="outline" className="h-10 w-10 p-0 border-border/50 hover:border-primary/30 rounded-xl flex items-center justify-center text-muted-foreground hover:text-primary transition-all">
+                    <Button variant="outline" className="h-10 w-10 p-0 border-border/50 hover:border-primary/30 rounded-xl flex items-center justify-center text-muted-foreground hover:text-brand transition-all">
                       <Mail size={15} />
                     </Button>
                   </a>
@@ -161,7 +161,7 @@ export default function UserManagementPage() {
                         : "hover:border-primary/45 text-foreground"
                     }`}
                   >
-                    {item.role === "admin" ? <ShieldAlert size={14} className="text-amber-500" /> : <Shield size={14} className="text-primary" />}
+                    {item.role === "admin" ? <ShieldAlert size={14} className="text-amber-500" /> : <Shield size={14} className="text-brand" />}
                     {item.role === "admin" ? "Demote" : "Promote"}
                   </Button>
 

@@ -385,7 +385,7 @@ export default function IntegrationsPage() {
 
         {/* Info Footer */}
         <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
-          <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">About Integration Testing</p>
+          <p className="text-xs font-bold text-brand uppercase tracking-widest mb-1">About Integration Testing</p>
           <p className="text-xs text-muted-foreground font-medium leading-relaxed">
             Each integration is tested by checking configuration and attempting a real connection.
             Errors indicate missing .env values. Warnings suggest partial configuration or services running in development mode.

@@ -311,7 +311,7 @@ function BookingPageContent() {
                       title={reservedSlot && reservedSlot.serviceId !== s.id ? "You have a reserved slot for another service" : undefined}
                       className={`p-6 rounded-2xl border-2 transition-all text-left flex items-start gap-4 h-full disabled:opacity-40 disabled:cursor-not-allowed ${selectedService?.id === s.id ? 'bg-primary/5 border-primary ring-4 ring-primary/5' : 'bg-card border-border hover:border-primary/20'}`}
                     >
-                      <IconBlock icon={ServiceIcon} className={selectedService?.id === s.id ? 'bg-primary text-white' : 'bg-secondary text-primary'} />
+                      <IconBlock icon={ServiceIcon} className={selectedService?.id === s.id ? 'bg-primary text-white' : 'bg-secondary text-brand'} />
                       <div>
                         <p className="font-bold italic">{s.name}</p>
                         <PriceTag
@@ -408,7 +408,7 @@ function BookingPageContent() {
                   {!authLoading && !isAuthenticated ? (
                      <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 space-y-4">
                        <div className="flex items-start gap-3">
-                         <div className="p-2 bg-primary/10 text-primary rounded-lg h-fit">
+                         <div className="p-2 bg-primary/10 text-brand rounded-lg h-fit">
                            <LogIn size={18} />
                          </div>
                          <div className="flex-1">
@@ -498,8 +498,8 @@ function BookingPageContent() {
                           </div>
                         ) : slotReserved ? (
                           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-12 text-center space-y-4">
-                             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                                <IconBlock icon={CalendarCheck} className="bg-transparent text-primary p-0" />
+                             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-brand">
+                                <IconBlock icon={CalendarCheck} className="bg-transparent text-brand p-0" />
                              </div>
                              <p className="text-sm font-bold text-muted-foreground max-w-[240px]">Time slot reserved — complete payment to confirm</p>
                              <p className="text-[10px] text-muted-foreground/60 max-w-[240px]">
@@ -515,7 +515,7 @@ function BookingPageContent() {
                              <button
                                type="button"
                                onClick={() => setReservedSlot(null)}
-                               className="text-[10px] font-bold text-primary underline underline-offset-4"
+                               className="text-[10px] font-bold text-brand underline underline-offset-4"
                              >
                                Pick a different time
                              </button>
@@ -536,8 +536,8 @@ function BookingPageContent() {
                            {/* Blur overlay until the details needed for booking are filled in */}
                            {calendarLocked && (
                              <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-12 text-center space-y-4">
-                                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                                   <IconBlock icon={MessageSquare} className="bg-transparent text-primary p-0" />
+                                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-brand">
+                                   <IconBlock icon={MessageSquare} className="bg-transparent text-brand p-0" />
                                 </div>
                                 <p className="text-sm font-bold text-muted-foreground max-w-[220px]">
                                   {!isAuthenticated
@@ -574,7 +574,7 @@ export default function BookingPage() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand" />
       </div>
     }>
       <BookingPageContent />

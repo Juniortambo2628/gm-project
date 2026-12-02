@@ -85,7 +85,7 @@ export function SectionOrderEditor({ localSettings, setLocalSettings }: CMSModul
   return (
     <div className="max-w-3xl mx-auto space-y-8 py-4">
       <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
-        <h4 className="font-bold text-sm text-primary italic mb-1">Drag-and-Sort Page Sections</h4>
+        <h4 className="font-bold text-sm text-brand italic mb-1">Drag-and-Sort Page Sections</h4>
         <p className="text-xs text-muted-foreground font-medium leading-relaxed">
           Grab the handle on the left of any card, drag it to your desired position, and drop it. Click <strong>Apply Changes</strong> to update the live website storefront instantly.
         </p>
@@ -128,7 +128,7 @@ export function SectionOrderEditor({ localSettings, setLocalSettings }: CMSModul
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[10px] font-black uppercase bg-secondary text-primary border border-border px-3 py-1.5 rounded-full shadow-sm">
+                <span className="text-[10px] font-black uppercase bg-secondary text-brand border border-border px-3 py-1.5 rounded-full shadow-sm">
                   {idx === 0 ? "Top Section" : idx === sections.length - 1 ? "Bottom Section" : `Position #${idx + 1}`}
                 </span>
               </div>

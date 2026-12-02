@@ -166,7 +166,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     />
                     <div>
                        <h1 className="text-[13px] font-black text-foreground tracking-wider leading-none uppercase">{getSetting('site_name', "Consultancy")}</h1>
-                       <p className="text-[10px] font-bold text-primary tracking-wide uppercase mt-1">Admin system</p>
+                       <p className="text-[10px] font-bold text-brand tracking-wide uppercase mt-1">Admin system</p>
                     </div>
               </div>
           </Link>
@@ -270,7 +270,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                          {unreadCount > 0 && (
                            <button 
                              onClick={markAllAsRead}
-                             className="text-[10px] font-bold text-primary hover:text-primary/80 flex items-center gap-1 transition-colors uppercase tracking-wider"
+                             className="text-[10px] font-bold text-brand hover:text-brand/80 flex items-center gap-1 transition-colors uppercase tracking-wider"
                            >
                               <CheckCheck size={12} /> Mark read
                            </button>
@@ -331,25 +331,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                    onClick={() => setIsProfileOpen(!isProfileOpen)}
                    className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-muted/30 transition-all border border-transparent hover:border-white/10 group text-left"
                  >
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-black text-sm uppercase border border-primary/20 transition-transform group-hover:scale-105 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-brand flex items-center justify-center font-black text-sm uppercase border border-primary/20 transition-transform group-hover:scale-105 shadow-sm">
                        {user?.name ? user.name.slice(0, 2) : 'AD'}
                     </div>
                     <div className="hidden md:block pr-2">
                        <p className="text-xs font-bold text-foreground leading-none">{user?.name || 'Administrator'}</p>
-                       <p className="text-[9px] font-bold text-primary uppercase tracking-wider mt-1">{user?.role || 'Staff'}</p>
+                       <p className="text-[9px] font-bold text-brand uppercase tracking-wider mt-1">{user?.role || 'Staff'}</p>
                     </div>
                  </button>
 
                  {isProfileOpen && (
                    <div className="absolute right-0 mt-3 w-72 rounded-2xl border border-white/10 bg-card/95 backdrop-blur-xl shadow-2xl p-5 space-y-4 z-50 text-foreground animate-in fade-in slide-in-from-top-3 duration-200">
                       <div className="flex items-center gap-3 pb-3 border-b border-muted">
-                         <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-black text-lg uppercase border border-primary/20">
+                         <div className="w-12 h-12 rounded-xl bg-primary/10 text-brand flex items-center justify-center font-black text-lg uppercase border border-primary/20">
                             {user?.name ? user.name.slice(0, 2) : 'AD'}
                          </div>
                          <div className="min-w-0">
                             <h4 className="text-xs font-black truncate">{user?.name || 'Administrator'}</h4>
                             <p className="text-[10px] text-muted-foreground truncate">{user?.email || 'admin@gathonimwai.com'}</p>
-                            <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[8px] font-bold bg-primary/10 text-primary border border-primary/20 uppercase tracking-widest">
+                            <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[8px] font-bold bg-primary/10 text-brand border border-primary/20 uppercase tracking-widest">
                                Active Session
                             </span>
                          </div>

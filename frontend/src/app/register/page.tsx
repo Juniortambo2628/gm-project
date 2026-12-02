@@ -120,7 +120,7 @@ function RegisterPageContent() {
          
          <div className="w-full max-w-md relative z-10">
             <div className="mb-10 text-center lg:text-left">
-               <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-primary rounded-full text-[13px] font-bold mb-4 border border-border">
+               <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-brand rounded-full text-[13px] font-bold mb-4 border border-border">
                   Welcome aboard
                </div>
                <h3 className="text-4xl text-foreground mb-2 italic">Register</h3>
@@ -131,7 +131,7 @@ function RegisterPageContent() {
                <div className="space-y-2 group">
                   <label className="text-[13px] font-bold text-muted-foreground ml-1">Full name</label>
                   <div className="relative">
-                     <CheckCircle2 size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                     <CheckCircle2 size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                      <Input 
                         type="text" 
                         placeholder="John Doe" 
@@ -146,7 +146,7 @@ function RegisterPageContent() {
                <div className="space-y-2 group">
                   <label className="text-[13px] font-bold text-muted-foreground ml-1">Email address</label>
                   <div className="relative">
-                     <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                     <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                      <Input 
                         type="email" 
                         placeholder="john@company.com" 
@@ -161,7 +161,7 @@ function RegisterPageContent() {
                <div className="space-y-2 group">
                   <label className="text-[13px] font-bold text-muted-foreground ml-1">Password</label>
                   <div className="relative">
-                     <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                     <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                      <Input 
                         type="password" 
                         placeholder="••••••••" 
@@ -176,7 +176,7 @@ function RegisterPageContent() {
                <div className="space-y-2 group">
                   <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm password</label>
                   <div className="relative">
-                     <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary" />
+                     <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                      <Input 
                         type="password" 
                         placeholder="••••••••" 
@@ -211,7 +211,7 @@ function RegisterPageContent() {
                   </Link>
                   <Link
                      href={redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : "/login"}
-                     className="px-6 py-3 rounded-xl border border-primary/20 hover:border-primary text-primary transition-all text-[13px] font-bold bg-secondary flex items-center gap-2 group"
+                     className="px-6 py-3 rounded-xl border border-primary/20 hover:border-primary text-brand transition-all text-[13px] font-bold bg-secondary flex items-center gap-2 group"
                   >
                      <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
                      Sign in

@@ -242,7 +242,7 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-6 animate-fade-in">
               <div className="text-center mb-16 space-y-4">
                  <h2 className="text-4xl md:text-5xl font-bold italic opacity-20">Credentials</h2>
-                 <p className="text-xl font-bold text-foreground">Proof of <span className="text-primary">performance.</span></p>
+                 <p className="text-xl font-bold text-foreground">Proof of <span className="text-brand">performance.</span></p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -275,7 +275,7 @@ export default function Home() {
                     <div key={i} className="group p-8 bg-card border-2 border-border rounded-2xl hover:border-primary/40 transition-all duration-500 shadow-xl hover:-translate-y-1">
                       <IconBlock icon={cred.icon} className="mb-6" />
                       <h3 className="text-lg font-bold mb-2 text-foreground">{cred.title}</h3>
-                      <p className="text-sm font-bold text-primary mb-3">{cred.subtitle}</p>
+                      <p className="text-sm font-bold text-brand mb-3">{cred.subtitle}</p>
                       <p className="text-sm text-muted-foreground font-medium leading-relaxed">
                         {cred.desc}
                       </p>
@@ -305,15 +305,15 @@ export default function Home() {
                      </div>
                  </div>
                   <div className="lg:col-span-12 xl:col-span-7 space-y-8">
-                     <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary">
+                     <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-brand">
                        <span className="text-xs font-bold italic">The African advantage</span>
                      </div>
                     
                     <h2 className="text-4xl md:text-5xl font-bold leading-tight">
                       {getSetting('african_coach_headline', '') ? (
-                        <>Why an <span className="text-primary italic">{getSetting('african_coach_headline', '')}</span></>
+                        <>Why an <span className="text-brand italic">{getSetting('african_coach_headline', '')}</span></>
                       ) : (
-                        <>Why an <span className="text-primary italic">African coach?</span></>
+                        <>Why an <span className="text-brand italic">African coach?</span></>
                       )}
                     </h2>
 
@@ -330,7 +330,7 @@ export default function Home() {
                     </div>
 
                      <Link href="#bio" className="inline-block">
-                        <Button variant="link" className="p-0 text-primary font-bold text-lg h-auto group">
+                        <Button variant="link" className="p-0 text-brand font-bold text-lg h-auto group">
                            Learn my story <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform" />
                         </Button>
                      </Link>

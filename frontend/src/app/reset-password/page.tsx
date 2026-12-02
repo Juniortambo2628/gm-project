@@ -69,7 +69,7 @@ function ResetPasswordContent() {
       <div className="w-full max-w-md relative z-10">
         <Link 
           href="/login" 
-          className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-primary mb-8"
+          className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-brand mb-8"
         >
           <ArrowLeft size={14} /> Back to login
         </Link>
@@ -81,15 +81,15 @@ function ResetPasswordContent() {
                 <ShieldCheck size={12} /> Security Check
               </div>
               <h3 className="text-3xl font-bold text-foreground mb-2">Enter reset code</h3>
-              <p className="text-slate-500 font-bold text-sm">
-                A security reset code has been sent to <span className="text-primary font-black">{email || "your email"}</span>.
+              <p className="text-muted-foreground font-bold text-sm">
+                A security reset code has been sent to <span className="text-brand font-black">{email || "your email"}</span>.
               </p>
             </div>
 
             <form onSubmit={handleVerifyCode} className="space-y-5">
               {!emailFromQuery && (
                 <div className="space-y-1.5">
-                  <label className="text-[13px] font-bold text-slate-500 ml-1">Email address</label>
+                  <label className="text-[13px] font-bold text-muted-foreground ml-1">Email address</label>
                   <Input 
                     type="email"
                     placeholder="you@example.com"
@@ -101,7 +101,7 @@ function ResetPasswordContent() {
                 </div>
               )}
               <div className="space-y-1.5">
-                <label className="text-[13px] font-bold text-slate-500 ml-1">Temporary token (optional)</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Temporary token (optional)</label>
                 <Input 
                   type="text"
                   placeholder="Paste temporary token if provided"
@@ -111,9 +111,9 @@ function ResetPasswordContent() {
                 />
               </div>
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-slate-500 ml-1">Reset Code</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset Code</label>
                 <div className="relative">
-                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
                     type="text" 
                     placeholder="Enter 6-digit code" 
@@ -142,14 +142,14 @@ function ResetPasswordContent() {
           <>
             <div className="mb-8">
               <h3 className="text-3xl font-bold text-foreground mb-2">New password</h3>
-              <p className="text-slate-500 font-bold text-sm">Please configure a robust security password for your account.</p>
+              <p className="text-muted-foreground font-bold text-sm">Please configure a robust security password for your account.</p>
             </div>
 
             <form onSubmit={handleSetPassword} className="space-y-5">
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-slate-500 ml-1">New Password</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">New Password</label>
                 <div className="relative">
-                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
                     type="password" 
                     placeholder="••••••••" 
@@ -162,9 +162,9 @@ function ResetPasswordContent() {
               </div>
 
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-slate-500 ml-1">Confirm New Password</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm New Password</label>
                 <div className="relative">
-                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
                     type="password" 
                     placeholder="••••••••" 

@@ -90,15 +90,15 @@ export default async function DynamicFooterPage({ params }: { params: Promise<{ 
       <div className="max-w-5xl mx-auto px-6 lg:px-12 relative z-10 w-full mt-10">
         <div className="mb-10 animate-fade-in text-center sm:text-left flex flex-col items-center sm:items-start">
             <div className="h-20 w-20 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[24px] flex items-center justify-center mb-8 shadow-sm">
-                <Icon size={36} className="text-primary" />
+                <Icon size={36} className="text-brand" />
             </div>
             <div className="flex items-center gap-3 mb-6">
                 <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
-                <span className="text-[13px] font-bold text-slate-500 dark:text-slate-400">{status}</span>
+                <span className="text-[13px] font-bold text-muted-foreground">{status}</span>
             </div>
             <h1 className="text-5xl lg:text-7xl text-slate-900 dark:text-white mb-8 leading-tight">
                 {title.split(' ').map((word, i, arr) => 
-                   i === arr.length - 1 ? <span key={i} className="text-primary block sm:inline">{word}</span> : <span key={i}>{word} </span>
+                   i === arr.length - 1 ? <span key={i} className="text-brand block sm:inline">{word}</span> : <span key={i}>{word} </span>
                 )}
             </h1>
             <p className="text-lg lg:text-xl font-medium text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-12">
@@ -108,7 +108,7 @@ export default async function DynamicFooterPage({ params }: { params: Promise<{ 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mb-16 w-full">
                 {features.map((feature, i) => (
                     <div key={i} className="bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shrink-0 group hover:border-primary/30 transition-all text-center">
-                        <span className="text-xs text-primary font-bold group-hover:text-primary transition-colors">{feature}</span>
+                        <span className="text-xs text-brand font-bold group-hover:text-brand transition-colors">{feature}</span>
                     </div>
                 ))}
             </div>
@@ -119,7 +119,7 @@ export default async function DynamicFooterPage({ params }: { params: Promise<{ 
                         <ArrowLeft size={18} /> Return home
                     </Button>
                 </Link>
-                <p className="text-xs font-bold text-slate-400">Environment deploying soon.</p>
+                <p className="text-xs font-bold text-muted-foreground">Environment deploying soon.</p>
             </div>
         </div>
       </div>

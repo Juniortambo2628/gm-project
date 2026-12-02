@@ -31,7 +31,7 @@ export default function FAQPage() {
     >
       <main className="max-w-4xl mx-auto px-6 py-20">
         <div className="text-center mb-16 space-y-4">
-          <h2 className="text-4xl md:text-5xl font-bold">Your questions, <span className="text-primary">answered.</span></h2>
+          <h2 className="text-4xl md:text-5xl font-bold">Your questions, <span className="text-brand">answered.</span></h2>
         </div>
 
         <FaqAccordion faqs={faqItems} />

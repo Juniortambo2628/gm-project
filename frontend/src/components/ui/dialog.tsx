@@ -87,7 +87,7 @@ export function Dialog({
           {!title && (
               <button 
                 onClick={onClose}
-                className="absolute top-4 right-4 z-10 p-2 text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
+                className="absolute top-4 right-4 z-10 p-2 text-muted-foreground hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
               >
                 <X size={20} />
               </button>

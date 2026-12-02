@@ -102,7 +102,7 @@ export default function CMSPage() {
 
       {activeModule ? (
         <div className="space-y-8 animate-slide-up relative z-10">
-          <Button variant="ghost" onClick={() => setActiveModule(null)} className="group text-muted-foreground hover:text-primary font-bold transition-all px-0">
+          <Button variant="ghost" onClick={() => setActiveModule(null)} className="group text-muted-foreground hover:text-brand font-bold transition-all px-0">
             <ArrowRight className="rotate-180 mr-2 group-hover:mr-4 transition-all" size={16} />
             Back to Hub
           </Button>
@@ -193,26 +193,26 @@ function BrandingModule({ localSettings, setLocalSettings, setSaving }: ModulePr
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
       <div className="space-y-6">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4">Branding & Links</h4>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4">Branding & Links</h4>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Site Official Name</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Site Official Name</label>
           <Input value={localSettings["site_name"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, site_name: e.target.value })} className="h-14 rounded-2xl bg-muted/30 border-none font-bold px-6 text-lg" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Contact Email</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Contact Email</label>
           <Input value={localSettings["contact_email"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_email: e.target.value })} className="h-14 rounded-2xl bg-muted/30 border-none font-bold px-6 text-lg" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">LinkedIn URL</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">LinkedIn URL</label>
           <Input value={localSettings["linkedin_url"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, linkedin_url: e.target.value })} className="h-14 rounded-2xl bg-muted/30 border-none font-bold px-6" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Location Details</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Location Details</label>
           <Input value={localSettings["contact_location"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_location: e.target.value })} className="h-14 rounded-2xl bg-muted/30 border-none font-bold px-6" placeholder="Oxford, UK (GMT)" />
         </div>
       </div>
       <div className="space-y-6">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4">Official Media Assets</h4>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4">Official Media Assets</h4>
         <div className="grid grid-cols-1 gap-6">
           <FilePondUploader uploadKey="logo_light" label="Logo (Light Mode)" onSuccess={(url) => setLocalSettings({ ...localSettings, logo_light: url })} onProcessFile={() => setSaving(true)} onProcessFileEnd={() => setSaving(false)} currentValue={localSettings["logo_light"]} />
           <FilePondUploader uploadKey="logo_dark" label="Logo (Dark Mode)" onSuccess={(url) => setLocalSettings({ ...localSettings, logo_dark: url })} onProcessFile={() => setSaving(true)} onProcessFileEnd={() => setSaving(false)} currentValue={localSettings["logo_dark"]} />
@@ -227,21 +227,21 @@ function HeroModule({ localSettings, setLocalSettings, setSaving }: ModuleProps)
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
       <div className="space-y-6">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4">Homepage Text Elements</h4>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4">Homepage Text Elements</h4>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Headline</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Headline</label>
           <Input value={localSettings["hero_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, hero_headline: e.target.value })} className="h-14 rounded-xl bg-muted/30 border-none font-black px-6" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Tagline</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Tagline</label>
           <Input value={localSettings["hero_tagline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, hero_tagline: e.target.value })} className="h-14 rounded-xl bg-muted/30 border-none font-bold px-6" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Box Description</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Box Description</label>
           <Textarea rows={3} value={localSettings["homepage_mba_desc"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, homepage_mba_desc: e.target.value })} className="rounded-xl bg-muted/30 border-none font-medium p-4" />
         </div>
         <div className="space-y-3">
-          <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Box Description</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Box Description</label>
           <Textarea rows={3} value={localSettings["homepage_consulting_desc"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, homepage_consulting_desc: e.target.value })} className="rounded-xl bg-muted/30 border-none font-medium p-4" />
         </div>
       </div>
@@ -256,11 +256,11 @@ function SeoModule({ localSettings, setLocalSettings }: ModuleProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
       <div className="space-y-3">
-        <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Meta Title Tag</label>
+        <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Meta Title Tag</label>
         <Input value={localSettings["meta_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, meta_title: e.target.value })} className="h-14 rounded-2xl bg-muted/30 border-none font-bold px-6 text-lg" />
       </div>
       <div className="space-y-3">
-        <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Meta Description</label>
+        <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Meta Description</label>
         <Textarea rows={6} value={localSettings["meta_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, meta_description: e.target.value })} className="rounded-2xl bg-muted/30 border-none font-medium p-6" />
       </div>
     </div>
@@ -272,32 +272,32 @@ function AboutModule({ localSettings, setLocalSettings, saving, setSaving }: Mod
     <div className="space-y-10 w-full">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="space-y-6">
-          <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4">Bio Narratives</h4>
+          <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4">Bio Narratives</h4>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hey Intro</label>
-            <Input value={localSettings["about_hey_gathoni"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, about_hey_gathoni: e.target.value })} className="h-12 rounded-xl bg-muted/30 border-none font-black px-6 text-primary" />
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hey Intro</label>
+            <Input value={localSettings["about_hey_gathoni"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, about_hey_gathoni: e.target.value })} className="h-12 rounded-xl bg-muted/30 border-none font-black px-6 text-brand" />
           </div>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Subtle Tagline</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Subtle Tagline</label>
             <Input value={localSettings["about_tagline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, about_tagline: e.target.value })} className="h-12 rounded-xl bg-muted/30 border-none font-bold px-6" />
           </div>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Narrative Biography (Full)</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Narrative Biography (Full)</label>
             <Textarea rows={8} value={localSettings["about_bio_full"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, about_bio_full: e.target.value })} className="rounded-2xl bg-muted/30 border-none font-medium p-6 leading-relaxed" />
           </div>
         </div>
         <div className="space-y-6">
-          <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4">African Advantage & Portrait</h4>
+          <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4">African Advantage & Portrait</h4>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1 mb-2 block">Portrait Image</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1 mb-2 block">Portrait Image</label>
             <FilePondUploader uploadKey="about_portrait_path" label="About Portrait" onSuccess={(url) => setLocalSettings({ ...localSettings, about_portrait_path: url })} onProcessFile={() => setSaving(true)} onProcessFileEnd={() => setSaving(false)} currentValue={localSettings["about_portrait_path"]} />
           </div>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">African Advantage Headline</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">African Advantage Headline</label>
             <Input value={localSettings["african_coach_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, african_coach_headline: e.target.value })} className="h-12 rounded-xl bg-muted/30 border-none font-bold px-6" />
           </div>
           <div className="space-y-3">
-            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">African Advantage Description</label>
+            <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">African Advantage Description</label>
             <Textarea rows={4} value={localSettings["african_coach_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, african_coach_description: e.target.value })} className="rounded-xl bg-muted/30 border-none font-medium p-4" />
           </div>
         </div>
@@ -311,18 +311,18 @@ function ServicesContentModule({ localSettings, setLocalSettings }: ModuleProps)
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
       <div className="space-y-6 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2"><GraduationCap size={16} /> MBA Page Content</h4>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Hero Title</label><Input value={localSettings["mba_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Hero Subtitle</label><Textarea rows={3} value={localSettings["mba_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Narrative Section Headline</label><Input value={localSettings["mba_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_headline: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Narrative Section Description</label><Textarea rows={4} value={localSettings["mba_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2"><GraduationCap size={16} /> MBA Page Content</h4>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Hero Title</label><Input value={localSettings["mba_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Hero Subtitle</label><Textarea rows={3} value={localSettings["mba_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Narrative Section Headline</label><Input value={localSettings["mba_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_headline: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Narrative Section Description</label><Textarea rows={4} value={localSettings["mba_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
       </div>
       <div className="space-y-6 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2"><Briefcase size={16} /> Consulting Page Content</h4>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Hero Title</label><Input value={localSettings["consulting_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Hero Subtitle</label><Textarea rows={3} value={localSettings["consulting_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Narrative Section Headline</label><Input value={localSettings["consulting_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_headline: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Narrative Section Description</label><Textarea rows={4} value={localSettings["consulting_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2"><Briefcase size={16} /> Consulting Page Content</h4>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Hero Title</label><Input value={localSettings["consulting_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Hero Subtitle</label><Textarea rows={3} value={localSettings["consulting_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Narrative Section Headline</label><Input value={localSettings["consulting_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_headline: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Narrative Section Description</label><Textarea rows={4} value={localSettings["consulting_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
       </div>
     </div>
   );
@@ -332,34 +332,34 @@ function OtherPagesContentModule({ localSettings, setLocalSettings }: ModuleProp
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
       <div className="space-y-6 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2"><Globe size={16} /> Africa Page Copy</h4>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Africa Hero Title</label><Input value={localSettings["africa_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Africa Hero Subtitle</label><Textarea rows={3} value={localSettings["africa_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Mission Highlight Quote</label><Textarea rows={2} value={localSettings["africa_mission_quote"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_mission_quote: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Core Paragraph 1</label><Textarea rows={3} value={localSettings["africa_core_para_1"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_1: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Core Paragraph 2 (Bold highlight)</label><Textarea rows={2} value={localSettings["africa_core_para_2"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_2: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Core Paragraph 3</label><Textarea rows={3} value={localSettings["africa_core_para_3"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_3: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Bottom Visual Quote Headline</label><Textarea rows={2} value={localSettings["africa_bottom_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_bottom_headline: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
-        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Bottom Visual Quote Subtext</label><Textarea rows={2} value={localSettings["africa_bottom_text"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_bottom_text: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2"><Globe size={16} /> Africa Page Copy</h4>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Africa Hero Title</label><Input value={localSettings["africa_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_hero_title: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 font-bold px-4 text-sm" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Africa Hero Subtitle</label><Textarea rows={3} value={localSettings["africa_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Mission Highlight Quote</label><Textarea rows={2} value={localSettings["africa_mission_quote"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_mission_quote: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Core Paragraph 1</label><Textarea rows={3} value={localSettings["africa_core_para_1"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_1: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Core Paragraph 2 (Bold highlight)</label><Textarea rows={2} value={localSettings["africa_core_para_2"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_2: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Core Paragraph 3</label><Textarea rows={3} value={localSettings["africa_core_para_3"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_core_para_3: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Bottom Visual Quote Headline</label><Textarea rows={2} value={localSettings["africa_bottom_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_bottom_headline: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
+        <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Bottom Visual Quote Subtext</label><Textarea rows={2} value={localSettings["africa_bottom_text"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, africa_bottom_text: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-4 text-xs" /></div>
       </div>
       <div className="space-y-8 bg-muted/5 p-6 rounded-3xl border border-primary/5 h-fit">
-        <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2"><FileText size={16} /> Testimonials, Booking & Contact Details</h4>
+        <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2"><FileText size={16} /> Testimonials, Booking & Contact Details</h4>
         <div className="space-y-4 border-b pb-6">
           <h5 className="text-xs font-bold text-foreground tracking-wide uppercase">Testimonials Page</h5>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Title</label><Input value={localSettings["testimonials_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["testimonials_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Success Metric Headline</label><Input value={localSettings["testimonials_success_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_success_headline: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Success Metric Description</label><Textarea rows={2} value={localSettings["testimonials_success_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_success_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Title</label><Input value={localSettings["testimonials_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["testimonials_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Success Metric Headline</label><Input value={localSettings["testimonials_success_headline"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_success_headline: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Success Metric Description</label><Textarea rows={2} value={localSettings["testimonials_success_description"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, testimonials_success_description: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
         </div>
         <div className="space-y-4 border-b pb-6">
           <h5 className="text-xs font-bold text-foreground tracking-wide uppercase">Booking Page</h5>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Title</label><Input value={localSettings["book_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, book_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["book_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, book_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Title</label><Input value={localSettings["book_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, book_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["book_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, book_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
         </div>
         <div className="space-y-4">
           <h5 className="text-xs font-bold text-foreground tracking-wide uppercase">Contact Page</h5>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Title</label><Input value={localSettings["contact_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
-          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["contact_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Title</label><Input value={localSettings["contact_hero_title"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_hero_title: e.target.value })} className="h-10 rounded-xl bg-background border border-primary/10 font-bold px-3 text-xs" /></div>
+          <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Hero Subtitle</label><Textarea rows={2} value={localSettings["contact_hero_subtitle"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, contact_hero_subtitle: e.target.value })} className="rounded-xl bg-background border border-primary/10 font-medium p-3 text-xs" /></div>
         </div>
       </div>
     </div>
@@ -369,9 +369,9 @@ function OtherPagesContentModule({ localSettings, setLocalSettings }: ModuleProp
 function ApiKeysModule({ localSettings, setLocalSettings }: ModuleProps) {
   return (
     <div className="max-w-2xl mx-auto w-full space-y-6 bg-muted/5 p-6 md:p-8 rounded-3xl border border-primary/5">
-      <h4 className="text-sm font-bold text-primary border-b pb-2 mb-4 flex items-center gap-2"><KeyRound size={16} /> Calendly Integration URLs</h4>
-      <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">MBA Strategy Calendly URL</label><Input value={localSettings["mba_calendly_url"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_calendly_url: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 px-4 text-sm" placeholder="https://calendly.com/your-id/mba-prep" /></div>
-      <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Consulting Prep Calendly URL</label><Input value={localSettings["consulting_calendly_url"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_calendly_url: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 px-4 text-sm" placeholder="https://calendly.com/your-id/mock-interview" /></div>
+      <h4 className="text-sm font-bold text-brand border-b pb-2 mb-4 flex items-center gap-2"><KeyRound size={16} /> Calendly Integration URLs</h4>
+      <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">MBA Strategy Calendly URL</label><Input value={localSettings["mba_calendly_url"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, mba_calendly_url: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 px-4 text-sm" placeholder="https://calendly.com/your-id/mba-prep" /></div>
+      <div className="space-y-3"><label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Consulting Prep Calendly URL</label><Input value={localSettings["consulting_calendly_url"] || ""} onChange={(e) => setLocalSettings({ ...localSettings, consulting_calendly_url: e.target.value })} className="h-12 rounded-xl bg-background border border-primary/10 px-4 text-sm" placeholder="https://calendly.com/your-id/mock-interview" /></div>
       <div className="p-4 bg-amber-500/5 rounded-2xl border border-amber-500/10">
         <p className="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">Payment & Email credentials</p>
         <p className="text-xs text-muted-foreground font-medium">Stripe keys and SMTP credentials are now managed via backend environment variables and Laravel config. They are no longer stored or exposed through this CMS.</p>

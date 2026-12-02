@@ -136,11 +136,11 @@ export default function EmailTemplatesPage() {
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className={`mt-0.5 p-2 rounded-lg ${selectedKey === template.key ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+                    <div className={`mt-0.5 p-2 rounded-lg ${selectedKey === template.key ? "bg-primary/10 text-brand" : "bg-muted text-muted-foreground"}`}>
                       <Mail size={16} />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-sm font-bold truncate ${selectedKey === template.key ? "text-primary" : "text-foreground"}`}>
+                      <p className={`text-sm font-bold truncate ${selectedKey === template.key ? "text-brand" : "text-foreground"}`}>
                         {template.name}
                       </p>
                       <p className="text-[11px] text-muted-foreground font-medium truncate">
@@ -179,7 +179,7 @@ export default function EmailTemplatesPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Subject Line</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Subject Line</label>
                   <Input
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
@@ -189,7 +189,7 @@ export default function EmailTemplatesPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-1">Email Body</label>
+                  <label className="text-[10px] font-black uppercase tracking-widest text-brand/60 ml-1">Email Body</label>
                   <RichHtmlEditor
                     value={body}
                     onChange={setBody}
@@ -199,14 +199,14 @@ export default function EmailTemplatesPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2 items-center bg-card p-4 rounded-xl border">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-2">Available Placeholders:</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mr-2">Available Placeholders:</span>
                   {selected.variables && selected.variables.length > 0 ? (
                     selected.variables.map((variable) => (
                       <button
                         key={variable}
                         onClick={() => insertPlaceholder(variable)}
                         title="Insert placeholder"
-                        className="text-[10px] font-extrabold text-primary bg-primary/5 hover:bg-primary/10 px-2.5 py-1 rounded-md border border-primary/10 font-mono transition-colors"
+                        className="text-[10px] font-extrabold text-brand bg-primary/5 hover:bg-primary/10 px-2.5 py-1 rounded-md border border-primary/10 font-mono transition-colors"
                       >
                         {variable}
                       </button>

@@ -67,7 +67,7 @@ export function PackageCard({
       <ul className="space-y-4 mb-10 flex-grow text-left">
         {features.map((feature, idx) => (
           <li key={idx} className="flex items-start gap-3">
-            <CheckCircle2 className="text-primary shrink-0 mt-0.5" size={16} />
+            <CheckCircle2 className="text-brand shrink-0 mt-0.5" size={16} />
             <span className="text-sm font-medium text-muted-foreground leading-snug">
               {feature}
             </span>

@@ -58,11 +58,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div className="flex items-center gap-6 text-[10px] font-bold text-muted-foreground mb-8 opacity-70">
           <div className="flex items-center gap-2">
-            <Calendar size={12} className="text-primary" />
+            <Calendar size={12} className="text-brand" />
             {post.published_at ? new Date(post.published_at).toLocaleDateString() : post.created_at ? new Date(post.created_at).toLocaleDateString() : 'Draft'}
           </div>
           <div className="flex items-center gap-2">
-            <User size={12} className="text-primary" />
+            <User size={12} className="text-brand" />
             {isExternalPost(post) ? post.source_name : "Gathoni Mwai"}
           </div>
         </div>

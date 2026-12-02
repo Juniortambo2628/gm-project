@@ -235,16 +235,16 @@ function LoginPageContent() {
                         <ShieldCheck size={12} /> Identity Verification
                      </div>
                      <h3 className="text-3xl font-bold text-foreground mb-2">Enter code</h3>
-                     <p className="text-slate-500 font-bold text-sm">
-                        We&apos;ve sent a 6-digit confirmation code to <span className="text-primary font-black">{emailMasked}</span>. Enter it below, or use one of your recovery backup codes.
+                     <p className="text-muted-foreground font-bold text-sm">
+                        We&apos;ve sent a 6-digit confirmation code to <span className="text-brand font-black">{emailMasked}</span>. Enter it below, or use one of your recovery backup codes.
                      </p>
                   </div>
 
                   <form onSubmit={handleVerify2FA} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">Verification Code</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Verification Code</label>
                          <div className="relative">
-                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="text" 
                                placeholder="123-456 or Backup Code" 
@@ -296,14 +296,14 @@ function LoginPageContent() {
                <>
                   <div className="mb-8 text-center lg:text-left">
                      <h3 className="text-3xl font-bold text-foreground mb-2">Reset password</h3>
-                     <p className="text-slate-500 font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
                   </div>
 
                   <form onSubmit={handleForgotEmailSubmit} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">Email address</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Email address</label>
                         <div className="relative">
-                           <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                           <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                            <Input 
                               type="email" 
                               placeholder="admin@culturemonitor.com" 
@@ -347,16 +347,16 @@ function LoginPageContent() {
                         <ShieldCheck size={12} /> Security Check
                      </div>
                      <h3 className="text-3xl font-bold text-foreground mb-2">Enter reset code</h3>
-                     <p className="text-slate-500 font-bold text-sm">
-                        A security reset code has been sent to <span className="text-primary font-black">{forgotEmail}</span>.
+                     <p className="text-muted-foreground font-bold text-sm">
+                        A security reset code has been sent to <span className="text-brand font-black">{forgotEmail}</span>.
                      </p>
                   </div>
 
                   <form onSubmit={handleVerifyResetCode} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">Reset Code</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Reset Code</label>
                          <div className="relative">
-                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="text" 
                                placeholder="Enter 6-digit Code" 
@@ -404,14 +404,14 @@ function LoginPageContent() {
                <>
                   <div className="mb-8 text-center lg:text-left">
                      <h3 className="text-3xl font-bold text-foreground mb-2">New password</h3>
-                     <p className="text-slate-500 font-bold text-sm">Please configure a robust security password for your account.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Please configure a robust security password for your account.</p>
                   </div>
 
                   <form onSubmit={handleSetNewPassword} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">New Password</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">New Password</label>
                          <div className="relative">
-                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="password" 
                                placeholder="••••••••" 
@@ -424,9 +424,9 @@ function LoginPageContent() {
                       </div>
 
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">Confirm New Password</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Confirm New Password</label>
                          <div className="relative">
-                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                            <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                             <Input 
                                type="password" 
                                placeholder="••••••••" 
@@ -457,18 +457,18 @@ function LoginPageContent() {
             ) : (
                <>
                   <div className="mb-8 text-center lg:text-left">
-                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-primary rounded-full text-[13px] font-bold mb-4 border border-border">
+                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-brand rounded-full text-[13px] font-bold mb-4 border border-border">
                         Secure access
                      </div>
                      <h3 className="text-3xl font-bold text-foreground mb-2">Sign in</h3>
-                     <p className="text-slate-500 font-bold text-sm">Welcome back. Enter your credentials to access the admin portal.</p>
+                     <p className="text-muted-foreground font-bold text-sm">Welcome back. Enter your credentials to access the admin portal.</p>
                   </div>
 
                   <form onSubmit={handleLogin} className="space-y-5">
                       <div className="space-y-1.5 group">
-                         <label className="text-[13px] font-bold text-slate-500 ml-1">Email address</label>
+                         <label className="text-[13px] font-bold text-muted-foreground ml-1">Email address</label>
                         <div className="relative">
-                           <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                           <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                            <Input 
                               type="email" 
                               placeholder="admin@culturemonitor.com" 
@@ -482,17 +482,17 @@ function LoginPageContent() {
 
                       <div className="space-y-1.5 group">
                          <div className="flex items-center justify-between ml-1">
-                            <label className="text-[13px] font-bold text-slate-500">Password</label>
+                            <label className="text-[13px] font-bold text-muted-foreground">Password</label>
                             <button
                                type="button"
                                onClick={() => setFlow("forgot")}
-                               className="text-[11px] font-bold text-primary hover:underline transition-all"
+                               className="text-[11px] font-bold text-brand hover:underline transition-all"
                             >
                                Forgot password?
                             </button>
                          </div>
                         <div className="relative">
-                           <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                           <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                            <Input 
                               type="password" 
                               placeholder="••••••••" 
@@ -524,13 +524,13 @@ function LoginPageContent() {
                     <div className="flex gap-4">
                        <Link 
                           href="/" 
-                          className="px-5 py-2.5 rounded-xl border border-border hover:border-slate-400 dark:hover:border-slate-600 transition-all text-[13px] font-medium text-slate-500 bg-card"
+                          className="px-5 py-2.5 rounded-xl border border-border hover:border-slate-400 dark:hover:border-slate-600 transition-all text-[13px] font-medium text-muted-foreground bg-card"
                        >
                           Return home
                        </Link>
                        <Link
                           href={redirectTo ? `/register?redirect=${encodeURIComponent(redirectTo)}` : "/register"}
-                          className="px-5 py-2.5 rounded-xl border border-primary/20 hover:border-primary text-primary transition-all text-[13px] font-medium bg-secondary"
+                          className="px-5 py-2.5 rounded-xl border border-primary/20 hover:border-primary text-brand transition-all text-[13px] font-medium bg-secondary"
                        >
                           Create account
                        </Link>

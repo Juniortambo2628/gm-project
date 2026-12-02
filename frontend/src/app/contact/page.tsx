@@ -65,7 +65,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="space-y-10">
             <div>
-               <h2 className="text-3xl md:text-4xl font-bold mb-6">I&apos;m in your <span className="text-primary">corner.</span></h2>
+               <h2 className="text-3xl md:text-4xl font-bold mb-6">I&apos;m in your <span className="text-brand">corner.</span></h2>
                <p className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed mb-6">
                   Whether you&apos;re just starting to think about an Oxford MBA or you&apos;re days away from a McKinsey interview in Lagos, feel free to reach out.
                </p>
@@ -84,7 +84,7 @@ export default function ContactPage() {
                   <IconBlock icon={Linkedin} className="w-12 h-12 group-hover:bg-primary group-hover:text-white transition-all duration-500" />
                   <div>
                      <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">LinkedIn</p>
-                     <a href={getSetting('linkedin_url', "https://www.linkedin.com/in/gathoni-mwai-6747a8118/")} className="text-lg font-bold text-foreground hover:text-primary transition-colors underline decoration-dotted underline-offset-8">Gathoni Mwai</a>
+                     <a href={getSetting('linkedin_url', "https://www.linkedin.com/in/gathoni-mwai-6747a8118/")} className="text-lg font-bold text-foreground hover:text-brand transition-colors underline decoration-dotted underline-offset-8">Gathoni Mwai</a>
                   </div>
                </div>
 

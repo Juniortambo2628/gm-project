@@ -31,14 +31,14 @@ export function SectionHeading({
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav aria-label="Breadcrumb" className={cn("flex items-center gap-2 text-xs font-medium", align === "center" && "justify-center")}>
           {breadcrumbs.map((item, i) => (
-            <span key={i} className={i === breadcrumbs.length - 1 ? "text-primary font-bold" : "text-muted-foreground/60"}>
+            <span key={i} className={i === breadcrumbs.length - 1 ? "text-brand font-bold" : "text-muted-foreground/60"}>
               {item.label}
             </span>
           ))}
         </nav>
       )}
       {badge && (
-        <Badge variant="default" className="bg-primary/20 backdrop-blur-md border-primary/30 text-primary">
+        <Badge variant="default" className="bg-primary/20 backdrop-blur-md border-primary/30 text-brand">
           {badge}
         </Badge>
       )}

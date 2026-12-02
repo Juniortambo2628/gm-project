@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md relative z-10">
         <Link 
           href="/login" 
-          className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-primary mb-8"
+          className="inline-flex items-center gap-2 text-xs font-bold text-muted-foreground hover:text-brand mb-8"
         >
           <ArrowLeft size={14} /> Back to login
         </Link>
@@ -49,8 +49,8 @@ export default function ForgotPasswordPage() {
               <ShieldCheck size={12} /> Code sent
             </div>
             <h3 className="text-3xl font-bold text-foreground">Check your email</h3>
-            <p className="text-slate-500 font-bold text-sm">
-              A security reset code has been sent to <span className="text-primary font-black">{email}</span>.
+            <p className="text-muted-foreground font-bold text-sm">
+              A security reset code has been sent to <span className="text-brand font-black">{email}</span>.
             </p>
             <Button onClick={() => router.push(`/reset-password?email=${encodeURIComponent(email)}`)} className="w-full h-12 rounded-xl font-bold">
               Continue to reset password
@@ -60,14 +60,14 @@ export default function ForgotPasswordPage() {
           <>
             <div className="mb-8">
               <h3 className="text-3xl font-bold text-foreground mb-2">Reset password</h3>
-              <p className="text-slate-500 font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
+              <p className="text-muted-foreground font-bold text-sm">Enter your email address and we&apos;ll dispatch a password reset code.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5 group">
-                <label className="text-[13px] font-bold text-slate-500 ml-1">Email address</label>
+                <label className="text-[13px] font-bold text-muted-foreground ml-1">Email address</label>
                 <div className="relative">
-                  <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-primary" />
+                  <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
                   <Input 
                     type="email" 
                     placeholder="you@example.com" 

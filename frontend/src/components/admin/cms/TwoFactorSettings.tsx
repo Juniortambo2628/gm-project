@@ -72,7 +72,7 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
       {/* 2FA Card */}
       <div className="space-y-6 bg-muted/5 p-6 md:p-8 rounded-3xl border border-primary/5">
         <div className="flex items-center justify-between border-b pb-4 mb-4">
-          <h4 className="text-sm font-bold text-primary flex items-center gap-2">
+          <h4 className="text-sm font-bold text-brand flex items-center gap-2">
             <Smartphone size={16} /> Two-Factor Authentication
           </h4>
           <span className={`text-[10px] font-black uppercase px-3 py-1 rounded-full ${localSettings["admin_2fa_enabled"] === "1" ? "bg-emerald-500/10 text-emerald-600" : "bg-rose-500/10 text-rose-600"}`}>
@@ -113,7 +113,7 @@ export function TwoFactorSettings({ localSettings, setLocalSettings, setSaving, 
 
       {/* Active Sessions Panel */}
       <div className="space-y-4 bg-muted/5 p-6 rounded-3xl border border-primary/5">
-        <h4 className="text-sm font-bold text-primary flex items-center gap-2 border-b pb-2 mb-4">
+        <h4 className="text-sm font-bold text-brand flex items-center gap-2 border-b pb-2 mb-4">
           <UserCheck size={16} /> Current Active Sessions
         </h4>
         <div className="space-y-3">

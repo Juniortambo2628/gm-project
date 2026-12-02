@@ -38,13 +38,13 @@ export default function InquiriesPage() {
             <div className="p-8 flex flex-col md:flex-row gap-8">
                <div className="flex-1 space-y-4">
                   <div className="flex items-center gap-3">
-                     <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                     <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-brand">
                         <User size={18} />
                      </div>
                      <div>
                         <h3 className="text-lg font-bold">{item.name}</h3>
                   <p className="text-xs text-muted-foreground font-medium">{item.email}</p>
-                  <Link href={`/admin/clients/inquiry/${item.id}`} className="mt-1 inline-flex text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
+                  <Link href={`/admin/clients/inquiry/${item.id}`} className="mt-1 inline-flex text-xs font-semibold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open client history</Link>
                      </div>
                   </div>
                   
@@ -54,7 +54,7 @@ export default function InquiriesPage() {
                   </div>
 
                   <div className="bg-muted/30 p-6 rounded-2xl border-l-4 border-primary/20">
-                     <p className="text-xs font-bold text-primary mb-2 italic">Subject: {item.subject}</p>
+                     <p className="text-xs font-bold text-brand mb-2 italic">Subject: {item.subject}</p>
                       <p className="text-sm text-foreground font-medium leading-relaxed italic line-clamp-3">&ldquo;{item.content}&rdquo;</p>
                   </div>
                </div>
