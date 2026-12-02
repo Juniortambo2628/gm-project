@@ -1,119 +1,213 @@
 "use client";
 import * as React from "react";
-import { X } from "lucide-react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { createPortal } from "react-dom";
+import { X, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+type DialogTone = "default" | "brand" | "destructive";
 
 interface DialogProps {
   isOpen: boolean;
   onClose: () => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   title?: string;
-  description?: string;
+  description?: React.ReactNode;
+  /** Optional icon shown beside the title. */
+  icon?: LucideIcon;
+  /** Colours the icon: brand for neutral prompts, destructive for deletions. */
+  tone?: DialogTone;
+  /** Action bar pinned to the bottom of the dialog (buttons, links). */
+  footer?: React.ReactNode;
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
+  /** Extra classes for the scrollable body. */
+  bodyClassName?: string;
 }
 
 const maxWidthMap = {
-  sm: "max-w-sm",
-  md: "max-w-md",
-  lg: "max-w-lg",
-  xl: "max-w-xl",
-  "2xl": "max-w-2xl",
-  "3xl": "max-w-3xl",
-  "4xl": "max-w-4xl",
-  "5xl": "max-w-5xl",
+  sm: "sm:max-w-sm",
+  md: "sm:max-w-md",
+  lg: "sm:max-w-lg",
+  xl: "sm:max-w-xl",
+  "2xl": "sm:max-w-2xl",
+  "3xl": "sm:max-w-3xl",
+  "4xl": "sm:max-w-4xl",
+  "5xl": "sm:max-w-5xl",
 };
 
-export function Dialog({ 
-  isOpen, 
-  onClose, 
-  children, 
-  title, 
-  description, 
-  maxWidth = "xl" 
+const toneMap: Record<DialogTone, string> = {
+  default: "bg-muted text-foreground",
+  brand: "bg-primary/10 text-brand",
+  destructive: "bg-destructive/10 text-destructive",
+};
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+export function Dialog({
+  isOpen,
+  onClose,
+  children,
+  title,
+  description,
+  icon: Icon,
+  tone = "brand",
+  footer,
+  maxWidth = "xl",
+  bodyClassName,
 }: DialogProps) {
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const onCloseRef = React.useRef(onClose);
   React.useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  const titleId = React.useId();
+  const descriptionId = React.useId();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => setMounted(true), []);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // Move focus into the dialog so keyboard and screen-reader users land in it.
+    const focusTimer = window.setTimeout(() => {
+      const panel = panelRef.current;
+      if (!panel || panel.contains(document.activeElement)) return;
+      const first = panel.querySelector<HTMLElement>("[data-autofocus]") ?? panel;
+      first.focus();
+    }, 0);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !panelRef.current) return;
+      // Keep Tab cycling inside the dialog.
+      const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
     return () => {
-      document.body.style.overflow = "unset";
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10">
+  const hasBody = React.Children.toArray(children).length > 0;
+
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center sm:p-6">
       {/* Backdrop */}
-      <div 
-        className="absolute inset-0 bg-slate-950/60 backdrop-blur-md animate-fade-in"
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm animation-fade-in"
         onClick={onClose}
       />
-      
-      {/* Dialog Content */}
-      <div 
+
+      {/* Panel: a bottom sheet on phones, a centred card from sm up */}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={description ? descriptionId : undefined}
+        tabIndex={-1}
         className={cn(
-          "relative w-full bg-background rounded-2xl shadow-lg border-none overflow-hidden animate-slide-up",
+          "relative flex w-full flex-col bg-card text-card-foreground border border-border shadow-2xl outline-none",
+          "max-h-[92dvh] rounded-t-3xl sm:max-h-[85vh] sm:rounded-3xl animation-slide-up",
           maxWidthMap[maxWidth]
         )}
       >
-        {/* Header */}
-        {(title || description) && (
-          <div className="px-6 pt-6 pb-2">
-            <div className="flex justify-between items-start">
-              <div className="space-y-1.5">
-                {title && <h3 className="text-lg font-bold leading-none">{title}</h3>}
-                {description && <p className="text-sm font-bold text-muted-foreground">{description}</p>}
+        {/* Grab handle hint on phones */}
+        <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-border sm:hidden" />
+
+        {title || description ? (
+          <div className={cn("flex items-start gap-4 px-6 pt-5 sm:pt-6 pb-4", hasBody && "border-b border-border")}>
+            {Icon && (
+              <div className={cn("shrink-0 flex items-center justify-center w-11 h-11 rounded-2xl", toneMap[tone])}>
+                <Icon size={20} aria-hidden="true" />
               </div>
-              <button 
-                onClick={onClose}
-                className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
-              >
-                <X size={16} />
-              </button>
+            )}
+            <div className="flex-1 min-w-0 space-y-1 pt-0.5">
+              {title && (
+                <h2 id={titleId} className="text-lg font-bold leading-snug text-foreground">
+                  {title}
+                </h2>
+              )}
+              {description && (
+                <p id={descriptionId} className="text-sm text-muted-foreground leading-relaxed">
+                  {description}
+                </p>
+              )}
             </div>
+            <CloseButton onClose={onClose} />
+          </div>
+        ) : (
+          <div className="absolute top-3 right-3 z-10">
+            <CloseButton onClose={onClose} />
           </div>
         )}
 
-        {/* Content Body */}
-        <div className="px-6 pb-6 pt-4 max-h-[80vh] overflow-y-auto custom-scrollbar">
-          {!title && (
-              <button 
-                onClick={onClose}
-                className="absolute top-4 right-4 z-10 p-2 text-muted-foreground hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all"
-              >
-                <X size={20} />
-              </button>
-          )}
-          {children}
-        </div>
+        {hasBody && (
+          <div className={cn("flex-1 overflow-y-auto custom-scrollbar px-6 py-5", bodyClassName)}>
+            {children}
+          </div>
+        )}
+
+        {footer && (
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 px-6 py-4 border-t border-border bg-muted/40 rounded-b-none sm:rounded-b-3xl">
+            {footer}
+          </div>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body
+  );
+}
+
+function CloseButton({ onClose }: { onClose: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClose}
+      aria-label="Close"
+      className="shrink-0 -mr-2 -mt-1 inline-flex items-center justify-center w-9 h-9 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <X size={18} />
+    </button>
   );
 }
 
 export function DialogHeader({ title, description, onClose }: { title: string; description?: string; onClose: () => void }) {
-    return (
-        <div className="px-6 pt-6 pb-2">
-            <div className="flex justify-between items-start">
-                <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold leading-none">{title}</h3>
-                    {description && <p className="text-sm font-bold text-muted-foreground">{description}</p>}
-                </div>
-                <button 
-                    onClick={onClose}
-                    className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                >
-                    <X size={16} />
-                </button>
-            </div>
-        </div>
-    );
+  return (
+    <div className="flex items-start gap-4 px-6 pt-6 pb-4 border-b border-border">
+      <div className="flex-1 space-y-1">
+        <h2 className="text-lg font-bold leading-snug text-foreground">{title}</h2>
+        {description && <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>}
+      </div>
+      <CloseButton onClose={onClose} />
+    </div>
+  );
 }

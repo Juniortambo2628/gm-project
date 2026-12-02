@@ -1,181 +1,199 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Shield, Lock, BarChart3, Target, CheckCircle2 } from "lucide-react";
-import { 
-  Dialog
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { useState, useEffect, useId } from "react";
 import Link from "next/link";
-import { IconBlock } from "@/components/ui/IconBlock";
+import { Cookie, Lock, BarChart3, Megaphone, type LucideIcon } from "lucide-react";
+import { Dialog } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+
+/** Stored as JSON preferences, or "rejected". Key kept so returning visitors aren't asked again. */
+const STORAGE_KEY = "cm_privacy_consent";
+
+interface Preferences {
+  essential: true;
+  analytic: boolean;
+  marketing: boolean;
+}
 
 export function PrivacyConsent() {
   const [isVisible, setIsVisible] = useState(false);
-  const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
-  const [preferences, setPreferences] = useState({
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  // Optional cookies start off: consent has to be an active choice.
+  const [preferences, setPreferences] = useState<Preferences>({
     essential: true,
-    analytic: true,
-    marketing: false
+    analytic: false,
+    marketing: false,
   });
 
   useEffect(() => {
-    const consent = localStorage.getItem("cm_privacy_consent");
+    let consent: string | null = null;
+    try {
+      consent = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage blocked: ask each visit.
+    }
     if (!consent) {
       const timer = setTimeout(() => setIsVisible(true), 1500);
       return () => clearTimeout(timer);
     }
   }, []);
 
-  const handleAccept = () => {
-    localStorage.setItem("cm_privacy_consent", JSON.stringify(preferences));
+  const save = (value: Preferences | "rejected") => {
+    try {
+      localStorage.setItem(STORAGE_KEY, typeof value === "string" ? value : JSON.stringify(value));
+    } catch {
+      // Nothing to persist to; the choice still applies for this visit.
+    }
     setIsVisible(false);
-    setIsCookieModalOpen(false);
+    setIsSettingsOpen(false);
   };
 
-  const handleAcceptAll = () => {
-    const allAccepted = { essential: true, analytic: true, marketing: true };
-    localStorage.setItem("cm_privacy_consent", JSON.stringify(allAccepted));
-    setIsVisible(false);
-    setIsCookieModalOpen(false);
-  };
-
-  const handleReject = () => {
-    localStorage.setItem("cm_privacy_consent", "rejected");
-    setIsVisible(false);
-  };
+  const acceptAll = () => save({ essential: true, analytic: true, marketing: true });
+  const rejectOptional = () => save("rejected");
+  const saveChoices = () => save(preferences);
 
   if (!isVisible) return null;
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 w-full p-4 md:p-8 z-[90] flex justify-center pointer-events-none animate-in slide-in-from-bottom-10 duration-700">
-        <div className="bg-card/95 backdrop-blur-2xl border border-border rounded-[40px] p-6 md:p-8 w-full max-w-5xl flex flex-col md:flex-row items-center gap-8 shadow-2xl pointer-events-auto ring-1 ring-slate-900/5 transition-colors duration-300">
-          
-          <div className="flex items-start gap-5">
-            <IconBlock icon={Shield} className="bg-primary/10 text-brand border-none p-4 w-14 h-14" />
-            <div className="flex-1">
-               <h3 className="text-xl text-foreground mb-1 italic">Privacy calibration</h3>
-               <p className="text-muted-foreground text-xs md:text-sm leading-relaxed font-bold max-w-xl">
-                  We use cookies and analytics to optimize your experience. 
-                  By accepting, you allow us to improve our services through anonymized data.
-               </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 w-full md:w-auto mt-6 md:mt-0">
-            <Button 
-              variant="ghost" 
-              onClick={() => setIsCookieModalOpen(true)}
-              className="text-[13px] font-medium text-muted-foreground hover:text-brand transition-all px-4 h-14"
-            >
-              Preferences
-            </Button>
-
-            <div className="flex gap-2 w-full md:w-auto">
-              <Button 
-                  variant="outline" 
-                  onClick={handleReject}
-                  className="flex-1 md:flex-none h-14 px-8 border-2 border-border text-muted-foreground rounded-2xl text-[13px] font-bold hover:bg-secondary transition-all"
-              >
-                  Opt out
-              </Button>
-              
-              <Button 
-                  onClick={handleAcceptAll}
-                  className="flex-1 md:flex-none h-14 px-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl text-[13px] font-bold shadow-xl shadow-primary/20 transition-all active:scale-95 border-none"
-              >
-                  Authorize all
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Dialog 
-        isOpen={isCookieModalOpen} 
-        onClose={() => setIsCookieModalOpen(false)}
-        title="Privacy Configuration"
-        description="Detailed control over telemetric data acquisition."
-        maxWidth="2xl"
+      <section
+        aria-label="Cookie consent"
+        className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-6 flex justify-center pointer-events-none animation-slide-up"
       >
-        <div className="space-y-6 pt-4">
-          <div className="space-y-4">
-              {/* Essential */}
-               <div className="p-6 bg-slate-50 dark:bg-slate-950 rounded-[32px] border border-slate-100 dark:border-slate-900 flex items-start gap-4 transition-all">
-                 <IconBlock icon={Lock} className="p-3 bg-white dark:bg-slate-900 text-primary dark:text-brand border-none shadow-sm" />
-                 <div className="flex-1">
-                   <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-xs text-slate-900 dark:text-white font-bold">Essential nodes</h4>
-                     <span className="text-[13px] font-bold text-brand px-2 py-1 bg-primary/10 rounded-md">Required</span>
-                   </div>
-                   <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
-                     Critical for secure authentication, session persistence, and anti-fraud protocols. Cannot be deactivated.
-                   </p>
-                 </div>
-               </div>
-
-               {/* Analytical */}
-               <div className="p-6 bg-slate-50 dark:bg-slate-950 rounded-[32px] border border-slate-100 dark:border-slate-900 flex items-start gap-4 group transition-all">
-                 <IconBlock icon={BarChart3} className="p-3 bg-white dark:bg-slate-900 text-emerald-500 border-none shadow-sm" />
-                 <div className="flex-1">
-                   <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-xs text-slate-900 dark:text-white font-bold">Behavioral analytics</h4>
-                     <button 
-                       onClick={() => setPreferences(prev => ({...prev, analytic: !prev.analytic}))}
-                       className={`relative w-12 h-6 rounded-full transition-all duration-300 ${preferences.analytic ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-800'}`}
-                     >
-                       <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 ${preferences.analytic ? 'translate-x-7' : 'translate-x-1'}`} />
-                     </button>
-                   </div>
-                    <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
-                      Anonymized pattern detection to optimize site experience and coaching content relevance.
-                    </p>
-                 </div>
-               </div>
-
-               {/* Marketing */}
-               <div className="p-6 bg-slate-50 dark:bg-slate-950 rounded-[32px] border border-slate-100 dark:border-slate-900 flex items-start gap-4 group transition-all">
-                 <IconBlock icon={Target} className="p-3 bg-white dark:bg-slate-900 text-amber-500 border-none shadow-sm" />
-                 <div className="flex-1">
-                   <div className="flex items-center justify-between mb-1">
-                     <h4 className="text-xs text-slate-900 dark:text-white font-bold">Marketing and reach</h4>
-                     <button 
-                       onClick={() => setPreferences(prev => ({...prev, marketing: !prev.marketing}))}
-                       className={`relative w-12 h-6 rounded-full transition-all duration-300 ${preferences.marketing ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-800'}`}
-                     >
-                       <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 ${preferences.marketing ? 'translate-x-7' : 'translate-x-1'}`} />
-                     </button>
-                   </div>
-                   <p className="text-[13px] font-bold text-muted-foreground leading-relaxed">
-                     External attribution nodes to understand site traffic origin and campaign performance.
-                   </p>
-                 </div>
-               </div>
+        <div className="pointer-events-auto w-full max-w-3xl rounded-3xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-center gap-5">
+            <div className="flex items-start gap-4 flex-1">
+              <div className="shrink-0 flex items-center justify-center w-11 h-11 rounded-2xl bg-primary/10 text-brand">
+                <Cookie size={20} aria-hidden="true" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-base font-bold text-foreground">We value your privacy</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  We use essential cookies to make this site work. With your permission, we&apos;d also like to use
+                  cookies that help us understand how the site is used.{" "}
+                  <Link href="/legal/cookies" className="font-semibold text-brand underline underline-offset-4 hover:no-underline">
+                    Cookie policy
+                  </Link>
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-2 text-brand text-[13px] font-medium">
-              <CheckCircle2 size={16} />
-              Verified Secure Node
-            </div>
-            <div className="flex items-center gap-4 w-full sm:w-auto">
-                <Link 
-                  href="/legal/cookies" 
-                  onClick={() => setIsCookieModalOpen(false)}
-                  className="hidden md:block text-[13px] font-medium text-muted-foreground hover:text-brand underline transition-colors"
-                >
-                  Full Cookie Protocol
-                </Link>
-                 <Button 
-                   onClick={handleAccept}
-                   className="w-full sm:w-auto h-14 px-10 bg-primary hover:bg-primary/90 text-white rounded-2xl text-xs shadow-xl shadow-primary/20 active:scale-95 transition-all font-bold"
-                 >
-                   Save configuration
-                 </Button>
-            </div>
+          <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <Button
+              variant="ghost"
+              onClick={() => setIsSettingsOpen(true)}
+              className="h-11 px-4 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground sm:mr-auto"
+            >
+              Manage settings
+            </Button>
+            <Button
+              variant="outline"
+              onClick={rejectOptional}
+              className="h-11 px-6 rounded-xl text-sm font-bold"
+            >
+              Reject optional
+            </Button>
+            <Button onClick={acceptAll} className="h-11 px-6 rounded-xl text-sm font-bold">
+              Accept all
+            </Button>
           </div>
         </div>
+      </section>
+
+      <Dialog
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        title="Cookie settings"
+        description="Choose which cookies we can use. You can change your mind at any time."
+        icon={Cookie}
+        maxWidth="xl"
+        footer={
+          <>
+            <Link
+              href="/legal/cookies"
+              onClick={() => setIsSettingsOpen(false)}
+              className="text-sm font-semibold text-muted-foreground hover:text-brand underline underline-offset-4 text-center sm:mr-auto"
+            >
+              Read the cookie policy
+            </Link>
+            <Button variant="outline" onClick={acceptAll} className="h-11 px-6 rounded-xl text-sm font-bold">
+              Accept all
+            </Button>
+            <Button onClick={saveChoices} className="h-11 px-6 rounded-xl text-sm font-bold">
+              Save my choices
+            </Button>
+          </>
+        }
+      >
+        <ul className="space-y-3">
+          <CookieOption
+            icon={Lock}
+            title="Essential"
+            description="Needed for signing in, keeping you logged in and keeping the site secure. These are always on."
+            alwaysOn
+          />
+          <CookieOption
+            icon={BarChart3}
+            title="Analytics"
+            description="Anonymous statistics that show us which pages are useful, so we can improve the site."
+            checked={preferences.analytic}
+            onChange={(analytic) => setPreferences((p) => ({ ...p, analytic }))}
+          />
+          <CookieOption
+            icon={Megaphone}
+            title="Marketing"
+            description="Helps us see which adverts and links bring people to the site."
+            checked={preferences.marketing}
+            onChange={(marketing) => setPreferences((p) => ({ ...p, marketing }))}
+          />
+        </ul>
       </Dialog>
     </>
+  );
+}
+
+interface CookieOptionProps {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  alwaysOn?: boolean;
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+}
+
+function CookieOption({ icon: Icon, title, description, alwaysOn, checked = false, onChange }: CookieOptionProps) {
+  const titleId = useId();
+  const descriptionId = useId();
+
+  return (
+    <li className="flex items-start gap-4 rounded-2xl border border-border bg-muted/30 p-4">
+      <div className="shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-card border border-border text-brand">
+        <Icon size={18} aria-hidden="true" />
+      </div>
+      <div className="flex-1 min-w-0 space-y-1">
+        <div className="flex items-center justify-between gap-3">
+          <h3 id={titleId} className="text-sm font-bold text-foreground">
+            {title}
+          </h3>
+          {alwaysOn ? (
+            <span className="shrink-0 text-xs font-semibold text-brand bg-primary/10 rounded-full px-2.5 py-1">
+              Always on
+            </span>
+          ) : (
+            <Switch
+              checked={checked}
+              onCheckedChange={onChange}
+              aria-labelledby={titleId}
+              aria-describedby={descriptionId}
+            />
+          )}
+        </div>
+        <p id={descriptionId} className="text-sm text-muted-foreground leading-relaxed">
+          {description}
+        </p>
+      </div>
+    </li>
   );
 }
