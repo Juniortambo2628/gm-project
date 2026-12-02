@@ -5,11 +5,15 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { PriceTag } from "@/components/ui/PriceTag";
 
 interface PackageCardProps {
   name: string;
   duration?: string;
-  price: string;
+  price: number | string;
+  /** Optional regular price, shown struck through. */
+  compareAtPrice?: number | string | null;
+  currency?: string;
   priceSubtext?: string;
   features: string[];
   ctaText: string;
@@ -22,6 +26,8 @@ export function PackageCard({
   name,
   duration,
   price,
+  compareAtPrice,
+  currency,
   priceSubtext = "Per session",
   features,
   ctaText,
@@ -53,8 +59,8 @@ export function PackageCard({
           )}
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold text-primary">{price}</p>
-          <p className="text-[10px] font-bold opacity-40 uppercase">{priceSubtext}</p>
+          <PriceTag amount={price} compareAt={compareAtPrice} currency={currency} align="right" />
+          <p className="text-[10px] font-bold opacity-40 uppercase mt-1">{priceSubtext}</p>
         </div>
       </div>
 

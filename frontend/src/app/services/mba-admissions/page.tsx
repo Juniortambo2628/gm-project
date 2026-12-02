@@ -8,7 +8,6 @@ import { IconBlock } from "@/components/ui/IconBlock";
 import { PackageCard } from "@/components/ui/PackageCard";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { formatCurrency } from "@/lib/utils";
 import { CTABanner } from "@/components/CTABanner";
 import { FAQ } from "@/lib/api";
 import { HeroSkeleton, ServiceCardSkeleton } from "@/components/Skeletons";
@@ -78,7 +77,9 @@ export default function MBAAdmissionsPage() {
     ...mbaServices.map(s => ({
       name: s.name,
       duration: s.duration || "60 Min",
-      price: formatCurrency(Number(s.price), s.currency),
+      price: Number(s.price),
+      compareAtPrice: s.compare_at_price,
+      currency: s.currency,
       features: Array.isArray(s.features) ? s.features : (s.features ? JSON.parse(s.features) : []),
       cta: "Book Session",
       popular: true
@@ -198,6 +199,8 @@ export default function MBAAdmissionsPage() {
                   name={pkg.name}
                   duration={pkg.duration}
                   price={pkg.price}
+                  compareAtPrice={pkg.compareAtPrice}
+                  currency={pkg.currency}
                   priceSubtext="Fixed rate"
                   features={pkg.features}
                   ctaText={pkg.cta}

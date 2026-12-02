@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { IconBlock } from "@/components/ui/IconBlock";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { useCMSContent } from "@/context/CMSContentContext";
-import { formatCurrency } from "@/lib/utils";
+import { PriceTag } from "@/components/ui/PriceTag";
 
 export default function ServicesPage() {
   const { services } = useCMSContent();
@@ -64,9 +64,13 @@ export default function ServicesPage() {
                    <p className="text-sm text-muted-foreground font-medium">{service.type === 'mba' ? 'MBA Admissions' : service.type === 'discovery' ? 'Discovery Call' : 'Consulting Prep'}</p>
                 </div>
                 <div className="flex items-center gap-6 mt-4 md:mt-0">
-                  <p className="text-xl font-bold text-primary">
-                    {formatCurrency(Number(service.price), service.currency)}
-                  </p>
+                  <PriceTag
+                    amount={service.price}
+                    compareAt={service.compare_at_price}
+                    currency={service.currency}
+                    align="right"
+                    priceClassName="text-xl"
+                  />
                   <Link href="/book">
                     <Button size="sm" className="rounded-xl font-bold text-xs">
                       Book now

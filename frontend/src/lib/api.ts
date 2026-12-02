@@ -35,6 +35,8 @@ export interface Service {
   name: string;
   type: 'mba' | 'consulting' | 'discovery';
   price: number;
+  /** Display-only regular price, shown struck through when higher than `price`. */
+  compare_at_price?: number | string | null;
   currency: string;
   duration?: string;
   features: string[];

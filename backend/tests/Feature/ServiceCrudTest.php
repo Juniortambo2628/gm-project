@@ -108,4 +108,58 @@ class ServiceCrudTest extends TestCase
         $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['name', 'type']);
     }
+
+    public function test_admin_can_set_compare_at_price(): void
+    {
+        $response = $this->withHeaders($this->jsonHeaders($this->admin))
+            ->postJson('/api/cms/services', [
+                'name' => 'Discounted Package',
+                'type' => 'mba',
+                'price' => 17,
+                'compare_at_price' => 150,
+                'currency' => 'GBP',
+                'duration' => '60 Min',
+                'features' => [],
+                'is_active' => true,
+            ]);
+
+        $response->assertCreated();
+        $this->assertEquals(150, (float) $response->json('data.compare_at_price'));
+        $this->assertDatabaseHas('services', ['name' => 'Discounted Package', 'compare_at_price' => 150]);
+    }
+
+    public function test_compare_at_price_is_optional(): void
+    {
+        $response = $this->withHeaders($this->jsonHeaders($this->admin))
+            ->postJson('/api/cms/services', [
+                'name' => 'Full Price Package',
+                'type' => 'consulting',
+                'price' => 19,
+                'compare_at_price' => null,
+                'currency' => 'GBP',
+                'duration' => '60 Min',
+                'features' => [],
+                'is_active' => true,
+            ]);
+
+        $response->assertCreated();
+        $this->assertDatabaseHas('services', ['name' => 'Full Price Package', 'compare_at_price' => null]);
+    }
+
+    public function test_compare_at_price_must_exceed_price(): void
+    {
+        $service = Service::factory()->create(['price' => 100]);
+
+        $response = $this->withHeaders($this->jsonHeaders($this->admin))
+            ->putJson("/api/cms/services/{$service->id}", [
+                'name' => $service->name,
+                'type' => $service->type,
+                'price' => 100,
+                'compare_at_price' => 80,
+                'currency' => 'GBP',
+                'duration' => '60 Min',
+            ]);
+
+        $response->assertStatus(422)->assertJsonValidationErrors('compare_at_price');
+    }
 }
