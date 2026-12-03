@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\MailTemplate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class ContactCountryRemovalTest extends TestCase
@@ -21,7 +22,12 @@ class ContactCountryRemovalTest extends TestCase
             'content' => 'Hello',
         ])->assertSuccessful();
 
-        $this->assertDatabaseHas('messages', ['email' => 'kofi@example.com', 'country' => null]);
+        $this->assertDatabaseHas('messages', ['email' => 'kofi@example.com']);
+    }
+
+    public function test_stored_countries_are_deleted(): void
+    {
+        $this->assertFalse(Schema::hasColumn('messages', 'country'));
     }
 
     public function test_default_inquiry_email_has_no_country(): void
