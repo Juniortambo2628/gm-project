@@ -2,68 +2,65 @@
 
 import { useState, useEffect, useId } from "react";
 import Link from "next/link";
-import { Cookie, Lock, BarChart3, Megaphone, type LucideIcon } from "lucide-react";
+import { Cookie, Lock, BarChart3, type LucideIcon } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { OPEN_SETTINGS_EVENT, writeConsent } from "@/lib/consent";
+import { useCookieConsent } from "@/hooks/useCookieConsent";
 
-/** Stored as JSON preferences, or "rejected". Key kept so returning visitors aren't asked again. */
-const STORAGE_KEY = "cm_privacy_consent";
+/** Small delay so the banner doesn't compete with the page loading. */
+const BANNER_DELAY_MS = 1200;
 
-interface Preferences {
-  essential: true;
-  analytic: boolean;
-  marketing: boolean;
-}
-
+/**
+ * Cookie banner and settings. Mounted once in the root layout so it works on
+ * every page; the footer's "Cookie settings" link reopens the settings.
+ */
 export function PrivacyConsent() {
-  const [isVisible, setIsVisible] = useState(false);
+  const { consent, ready } = useCookieConsent();
+  const [delayPassed, setDelayPassed] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   // Optional cookies start off: consent has to be an active choice.
-  const [preferences, setPreferences] = useState<Preferences>({
-    essential: true,
-    analytic: false,
-    marketing: false,
-  });
+  const [analytics, setAnalytics] = useState(false);
 
   useEffect(() => {
-    let consent: string | null = null;
-    try {
-      consent = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      // Storage blocked: ask each visit.
-    }
-    if (!consent) {
-      const timer = setTimeout(() => setIsVisible(true), 1500);
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => setDelayPassed(true), BANNER_DELAY_MS);
+    return () => clearTimeout(timer);
   }, []);
 
-  const save = (value: Preferences | "rejected") => {
-    try {
-      localStorage.setItem(STORAGE_KEY, typeof value === "string" ? value : JSON.stringify(value));
-    } catch {
-      // Nothing to persist to; the choice still applies for this visit.
-    }
-    setIsVisible(false);
+  useEffect(() => {
+    const open = () => {
+      // Show what the visitor chose before, so they can change it.
+      setAnalytics(consent?.analytics ?? false);
+      setIsSettingsOpen(true);
+    };
+    window.addEventListener(OPEN_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open);
+  }, [consent]);
+
+  const save = (choices: { analytics: boolean }) => {
+    writeConsent(choices);
     setIsSettingsOpen(false);
   };
 
-  const acceptAll = () => save({ essential: true, analytic: true, marketing: true });
-  const rejectOptional = () => save("rejected");
-  const saveChoices = () => save(preferences);
+  const acceptAll = () => save({ analytics: true });
+  const rejectOptional = () => save({ analytics: false });
+  const openSettings = () => {
+    setAnalytics(consent?.analytics ?? false);
+    setIsSettingsOpen(true);
+  };
 
-  if (!isVisible) return null;
+  const showBanner = ready && delayPassed && consent === null && !isSettingsOpen;
 
   return (
     <>
-      <section
-        aria-label="Cookie consent"
-        className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-6 flex justify-center pointer-events-none animation-slide-up"
-      >
-        <div className="pointer-events-auto w-full max-w-3xl rounded-3xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl p-5 sm:p-6">
-          <div className="flex flex-col md:flex-row md:items-center gap-5">
-            <div className="flex items-start gap-4 flex-1">
+      {showBanner && (
+        <section
+          aria-label="Cookie consent"
+          className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-6 flex justify-center pointer-events-none animation-slide-up"
+        >
+          <div className="pointer-events-auto w-full max-w-3xl rounded-3xl border border-border bg-card/95 backdrop-blur-xl shadow-2xl p-5 sm:p-6">
+            <div className="flex items-start gap-4">
               <div className="shrink-0 flex items-center justify-center w-11 h-11 rounded-2xl bg-primary/10 text-brand">
                 <Cookie size={20} aria-hidden="true" />
               </div>
@@ -78,29 +75,25 @@ export function PrivacyConsent() {
                 </p>
               </div>
             </div>
-          </div>
 
-          <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center gap-2 sm:gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => setIsSettingsOpen(true)}
-              className="h-11 px-4 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground sm:mr-auto"
-            >
-              Manage settings
-            </Button>
-            <Button
-              variant="outline"
-              onClick={rejectOptional}
-              className="h-11 px-6 rounded-xl text-sm font-bold"
-            >
-              Reject optional
-            </Button>
-            <Button onClick={acceptAll} className="h-11 px-6 rounded-xl text-sm font-bold">
-              Accept all
-            </Button>
+            <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <Button
+                variant="ghost"
+                onClick={openSettings}
+                className="h-11 px-4 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground sm:mr-auto"
+              >
+                Manage settings
+              </Button>
+              <Button variant="outline" onClick={rejectOptional} className="h-11 px-6 rounded-xl text-sm font-bold">
+                Reject optional
+              </Button>
+              <Button onClick={acceptAll} className="h-11 px-6 rounded-xl text-sm font-bold">
+                Accept all
+              </Button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Dialog
         isOpen={isSettingsOpen}
@@ -121,7 +114,7 @@ export function PrivacyConsent() {
             <Button variant="outline" onClick={acceptAll} className="h-11 px-6 rounded-xl text-sm font-bold">
               Accept all
             </Button>
-            <Button onClick={saveChoices} className="h-11 px-6 rounded-xl text-sm font-bold">
+            <Button onClick={() => save({ analytics })} className="h-11 px-6 rounded-xl text-sm font-bold">
               Save my choices
             </Button>
           </>
@@ -131,22 +124,15 @@ export function PrivacyConsent() {
           <CookieOption
             icon={Lock}
             title="Essential"
-            description="Needed for signing in, keeping you logged in and keeping the site secure. These are always on."
+            description="Needed for signing in, keeping you logged in and remembering this choice. These are always on."
             alwaysOn
           />
           <CookieOption
             icon={BarChart3}
             title="Analytics"
             description="Anonymous statistics that show us which pages are useful, so we can improve the site."
-            checked={preferences.analytic}
-            onChange={(analytic) => setPreferences((p) => ({ ...p, analytic }))}
-          />
-          <CookieOption
-            icon={Megaphone}
-            title="Marketing"
-            description="Helps us see which adverts and links bring people to the site."
-            checked={preferences.marketing}
-            onChange={(marketing) => setPreferences((p) => ({ ...p, marketing }))}
+            checked={analytics}
+            onChange={setAnalytics}
           />
         </ul>
       </Dialog>

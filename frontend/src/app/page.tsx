@@ -2,7 +2,6 @@
 "use client";
 
 import Image from "next/image";
-import { PrivacyConsent } from "@/components/PrivacyConsent";
 import { useState, useEffect } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -376,7 +375,6 @@ export default function Home() {
           </a>
       </div>
 
-      <PrivacyConsent />
     </main>
   );
 }

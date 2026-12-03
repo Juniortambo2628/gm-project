@@ -14,7 +14,6 @@ class MessageFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->safeEmail(),
-            'country' => fake()->country(),
             'subject' => fake()->sentence(4),
             'content' => fake()->paragraphs(2, true),
             'is_read' => false,

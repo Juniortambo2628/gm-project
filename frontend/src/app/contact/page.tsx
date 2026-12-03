@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { IconBlock } from "@/components/ui/IconBlock";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
-import { countries } from "@/lib/data/countries";
 import { createMessage, getErrorMessage } from "@/lib/api";
 import { FormFeedback } from "@/components/ui/FormFeedback";
 
@@ -19,7 +18,6 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    country: "",
     subject: "",
     content: ""
   });
@@ -35,7 +33,7 @@ export default function ContactPage() {
         description: "Thank you for reaching out. I'll get back to you shortly.",
       });
       setFeedback({ type: "success", message: "Your message was sent. We’ll reply using the email address you provided." });
-      setFormData({ name: "", email: "", country: "", subject: "", content: "" });
+      setFormData({ name: "", email: "", subject: "", content: "" });
     } catch (error) {
       setFeedback({ type: "error", message: getErrorMessage(error) });
       toast.error("Error", {
@@ -143,21 +141,6 @@ export default function ContactPage() {
                         onChange={(e) => setFormData({...formData, email: e.target.value})}
                       />
                    </div>
-                </div>
-
-                <div className="space-y-2">
-                   <label htmlFor="contact-country" className="text-sm font-bold text-muted-foreground ml-4">Country</label>
-                   <select 
-                     id="contact-country"
-                     className="w-full h-14 bg-secondary/50 border-none rounded-2xl px-6 font-medium focus:ring-2 focus:ring-primary/20 transition-all outline-none appearance-none"
-                     value={formData.country}
-                     onChange={(e) => setFormData({...formData, country: e.target.value})}
-                   >
-                      <option value="" disabled>Select your country</option>
-                      {countries.map((country, i) => (
-                        <option key={i} value={country.toLowerCase()}>{country}</option>
-                      ))}
-                   </select>
                 </div>
 
                 <div className="space-y-2">

@@ -26,6 +26,7 @@ import { CMSContentProvider } from "@/context/CMSContentContext";
 import { SEOHandler } from "@/components/SEOHandler";
 import { ApiStatusBanner } from "@/components/ApiStatusBanner";
 import { SiteDataGate } from "@/components/SiteDataGate";
+import { PrivacyConsent } from "@/components/PrivacyConsent";
 
 export default function RootLayout({
   children,
@@ -61,6 +62,7 @@ export default function RootLayout({
                   <SiteDataGate>
                     {children}
                   </SiteDataGate>
+                  <PrivacyConsent />
                   <Toaster position="top-right" richColors expand={true} />
                 </CMSContentProvider>
               </SiteSettingsProvider>

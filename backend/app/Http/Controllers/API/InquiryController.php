@@ -57,7 +57,6 @@ class InquiryController extends BaseCrudController
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'country' => 'nullable|string|max:255',
             'subject' => 'nullable|string|max:255',
             'content' => 'required|string',
         ]);
@@ -72,7 +71,6 @@ class InquiryController extends BaseCrudController
                 [
                     'inquiry_id' => $message->id,
                     'email' => $message->email,
-                    'country' => $message->country,
                 ]
             );
 
@@ -82,7 +80,6 @@ class InquiryController extends BaseCrudController
                 'name' => $message->name,
                 'email' => $message->email,
                 'subject' => $message->subject ?: 'General Coaching Inquiry',
-                'country' => $message->country ?: 'N/A',
                 'message' => nl2br(e($message->content)),
             ]);
 

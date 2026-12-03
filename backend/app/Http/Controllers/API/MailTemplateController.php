@@ -123,7 +123,6 @@ class MailTemplateController extends Controller
             'inquiry_received' => [
                 'email' => 'client@example.com',
                 'subject' => 'MBA Admissions Inquiry',
-                'country' => 'Kenya',
                 'message' => 'I would love to learn more about the MBA admissions coaching package.',
                 'admin_url' => config('app.frontend_url', config('app.url', 'https://example.com')).'/admin',
             ],

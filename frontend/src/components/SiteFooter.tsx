@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { ShieldCheck, Zap, Share2, MessageSquare, Users, Smartphone } from "lucide-react";
 import { useLogoSrc } from "@/hooks/useLogoSrc";
 import { IconBlock } from "@/components/ui/IconBlock";
@@ -117,12 +118,13 @@ export function SiteFooter() {
               </p>
            </div>
            
-           <div className="flex items-center gap-8">
+           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
               {["Privacy", "Terms", "Legal", "Cookies"].map((legal) => (
                 <Link key={legal} href={`/legal/${legal.toLowerCase()}`} className="text-[11px] font-bold text-muted-foreground hover:text-brand transition-colors">
                   {legal}
                 </Link>
               ))}
+              <CookieSettingsButton className="text-[11px] font-bold text-muted-foreground hover:text-brand transition-colors" />
            </div>
 
         </div>
