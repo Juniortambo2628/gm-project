@@ -112,7 +112,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 your progress.
               </li>
               <li>
-                <strong>Messages you send us:</strong> the name, email address, country, subject and message you enter
+                <strong>Messages you send us:</strong> the name, email address, subject and message you enter
                 on our contact form.
               </li>
               <li>

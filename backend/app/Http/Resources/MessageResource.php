@@ -13,7 +13,6 @@ class MessageResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'country' => $this->country,
             'subject' => $this->subject,
             'content' => $this->content,
             'is_read' => $this->is_read,

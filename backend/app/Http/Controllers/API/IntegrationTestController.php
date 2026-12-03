@@ -71,7 +71,6 @@ class IntegrationTestController extends Controller
                 'time' => '10:00 AM (EAT)',
                 'duration' => '60 minutes',
                 'subject' => 'Test Inquiry',
-                'country' => 'Kenya',
                 'message' => 'This is a test email sent from the admin integrations page.',
                 'admin_url' => config('app.frontend_url', config('app.url')).'/admin',
             ]);

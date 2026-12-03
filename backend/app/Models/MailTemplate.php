@@ -224,15 +224,14 @@ HTML,
                 'description' => 'Sent to the admin when a contact form is submitted.',
                 'from_address' => $infoEmail,
                 'from_name' => 'GM-Coaching',
-                'variables' => ['{name}', '{email}', '{subject}', '{country}', '{message}'],
+                'variables' => ['{name}', '{email}', '{subject}', '{message}'],
                 'body' => <<<'HTML'
 <h2>New Client Inquiry</h2>
 <p>A new client has reached out via the website contact form.</p>
 <div class="panel">
     <strong>Name:</strong> {name}<br>
     <strong>Email:</strong> {email}<br>
-    <strong>Subject:</strong> {subject}<br>
-    <strong>Country:</strong> {country}
+    <strong>Subject:</strong> {subject}
 </div>
 <p><strong>Message:</strong></p>
 <div class="panel">{message}</div>

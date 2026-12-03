@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Mail, Trash2, Calendar, User, MapPin } from "lucide-react";
+import { Mail, Trash2, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import axiosInstance from "@/lib/axios";
 import { toast } from "sonner";
@@ -49,7 +49,6 @@ export default function InquiriesPage() {
                   </div>
                   
                   <div className="flex items-center gap-6 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-                     <span className="flex items-center gap-1.5"><MapPin size={14} /> {item.country || 'N/A'}</span>
                      <span className="flex items-center gap-1.5"><Calendar size={14} /> {new Date(item.created_at).toLocaleDateString()}</span>
                   </div>
 

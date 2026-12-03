@@ -13,7 +13,6 @@ class Message extends Model
     protected $fillable = [
         'name',
         'email',
-        'country',
         'subject',
         'content',
         'is_read',

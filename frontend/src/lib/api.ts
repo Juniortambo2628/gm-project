@@ -68,7 +68,6 @@ export interface Testimonial {
 export interface MessageData {
   name: string;
   email: string;
-  country?: string;
   subject?: string;
   content: string;
 }
@@ -77,7 +76,6 @@ export interface Message {
   id: number;
   name: string;
   email: string;
-  country?: string;
   subject?: string;
   content: string;
   created_at: string;
